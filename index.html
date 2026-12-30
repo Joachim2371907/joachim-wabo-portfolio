@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joachim Jovin Wabo - Développeur & Cybersécurité</title>
+    <meta name="description" content="Portfolio de Joachim Jovin Wabo, ingénieur en génie logiciel et cybersécurité basé à Douala. Applications sécurisées dès la conception.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://joachim-wabo-portfolio.vercel.app/">
+    <link rel="canonical" href="https://joachim-wabo-portfolio.vercel.app/">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Joachim Jovin Wabo - Développeur &amp; Cybersécurité">
+    <meta property="og:description" content="Génie logiciel et cybersécurité, à Douala. Applications sécurisées dès la conception.">
+    <meta property="og:image" content="https://joachim-wabo-portfolio.vercel.app/assets/partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait de Joachim Jovin Wabo, génie logiciel et cybersécurité">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://joachim-wabo-portfolio.vercel.app/assets/partage.jpg">
+    <meta name="theme-color" content="#07090d">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230e131b'/><path d='M9 22l7 22 8-18 8 18 7-22' fill='none' stroke='%23e6edf3' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><rect x='43' y='41' width='14' height='6' rx='1' fill='%23ff4d6a'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css" integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7" crossorigin="anonymous">
+    <style>
+        :root {
+            --bg: #07090d;
+            --bg-2: #0b0f15;
+            --panel: #0e131b;
+            --panel-2: #121924;
+            --line: #1c2533;
+            --line-2: #263244;
+            --text: #e6edf3;
+            --muted: #8b98a9;
+            --dim: #5a6779;
+            --green: #3ee6a0;      /* dev / build */
+            --green-d: rgba(62, 230, 160, .12);
+            --red: #ff4d6a;        /* sec / defend */
+            --red-d: rgba(255, 77, 106, .12);
+            --blue: #6cb6ff;
+            --yellow: #f2cc60;
+            --purple: #c792ea;
+            --mono: 'JetBrains Mono', ui-monospace, monospace;
+            --display: 'Space Grotesk', sans-serif;
+            --sans: 'Inter', system-ui, sans-serif;
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.loading { overflow: hidden; }
+        a { color: inherit; text-decoration: none; }
+        ::selection { background: var(--green); color: var(--bg); }
+
+        /* ---------- Scrollbars ---------- */
+        ::-webkit-scrollbar { width: 10px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--line-2), #1a2230);
+            border: 2px solid var(--bg); border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+        ::-webkit-scrollbar-thumb:active { background: #ff2e52; }
+        ::-webkit-scrollbar-corner { background: var(--bg); }
+        /* inner scroll areas: thinner, on the panel colour */
+        .case-scroll::-webkit-scrollbar, .shots::-webkit-scrollbar, pre::-webkit-scrollbar, .code::-webkit-scrollbar { width: 6px; height: 6px; }
+        .case-scroll::-webkit-scrollbar-track, .shots::-webkit-scrollbar-track, pre::-webkit-scrollbar-track, .code::-webkit-scrollbar-track { background: transparent; }
+        .case-scroll::-webkit-scrollbar-thumb, .shots::-webkit-scrollbar-thumb, pre::-webkit-scrollbar-thumb, .code::-webkit-scrollbar-thumb { border: 0; border-radius: 3px; background: var(--line-2); }
+        .case-scroll::-webkit-scrollbar-thumb:hover, .shots::-webkit-scrollbar-thumb:hover, pre::-webkit-scrollbar-thumb:hover, .code::-webkit-scrollbar-thumb:hover { background: var(--red); }
+        /* Firefox (no ::-webkit-scrollbar support) */
+        @supports not selector(::-webkit-scrollbar) {
+            html { scrollbar-color: var(--line-2) var(--bg); scrollbar-width: thin; }
+            .case-scroll, .shots, pre { scrollbar-color: var(--line-2) transparent; scrollbar-width: thin; }
+        }
+        :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+        /* ---------- Background ---------- */
+        .bg-grid {
+            position: fixed; inset: 0; z-index: -2; pointer-events: none;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            opacity: .35;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+        }
+        .bg-glow {
+            position: fixed; z-index: -1; pointer-events: none;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(62,230,160,.07), transparent 65%);
+            transform: translate(-50%, -50%);
+            left: var(--mx, 50%); top: var(--my, 30%);
+            transition: left .25s ease-out, top .25s ease-out;
+        }
+
+        /* ---------- Loader ---------- */
+        #loader {
+            position: fixed; inset: 0; z-index: 2000;
+            background: var(--bg);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 2rem; padding: 2rem;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+        #loader.done { opacity: 0; visibility: hidden; }
+        .ld-spinner { width: 130px; height: 160px; }
+        .ld-spinner svg { width: 100%; height: 100%; overflow: visible; }
+        .fp-reveal { transform-box: view-box; transform-origin: 0 10px; transform: scaleY(0); transition: transform .12s linear; }
+        .fp-laser { transition: transform .12s linear, opacity .4s ease; }
+        .fp-laser.done { opacity: 0; }
+        .fp-label { font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 2px; fill: var(--red); }
+        .ld-log {
+            font-family: var(--mono); font-size: .78rem; color: var(--muted);
+            width: min(440px, 100%); min-height: 6.4em;
+        }
+        .ld-log div { opacity: 0; animation: fadeIn .25s forwards; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ld-log .ok { color: var(--green); }
+        .ld-log .warn { color: var(--red); }
+        @keyframes fadeIn { to { opacity: 1; } }
+        .ld-title {
+            font-family: var(--display); font-weight: 600; text-align: center;
+            font-size: clamp(1.4rem, 4vw, 2.2rem); min-height: 1.3em; letter-spacing: -.5px;
+        }
+        .ld-title { position: relative; visibility: hidden; }
+        .ld-title.on { visibility: visible; }
+        .ld-title .accent { color: var(--red); }
+        .ld-title .gl { position: absolute; inset: 0; pointer-events: none; }
+        .ld-title .gl.a { color: var(--red); opacity: .85; }
+        .ld-title .gl.b { color: var(--text); opacity: .6; }
+        .ld-sum { width: min(440px, 100%); font-family: var(--mono); }
+        .ld-sum-lbl { font-size: .7rem; color: var(--dim); margin-bottom: .45rem; }
+        .ld-hash { font-size: .95rem; letter-spacing: 1px; color: var(--text); white-space: nowrap; overflow: hidden; }
+        .ld-hash .rest { color: var(--line-2); }
+        .ld-meta { display: flex; justify-content: space-between; font-size: .7rem; color: var(--dim); margin-top: .6rem; }
+        .ld-meta #ldPct { color: var(--text); }
+        .ld-meta .ok { color: var(--red); }
+        .ld-skip {
+            position: absolute; bottom: 1.5rem; right: 1.5rem;
+            background: none; border: 1px solid var(--line-2); color: var(--muted);
+            font-family: var(--mono); font-size: .72rem; padding: .45rem .8rem; border-radius: 6px; cursor: pointer;
+        }
+        .ld-skip:hover { color: var(--green); border-color: var(--green); }
+
+        .caret {
+            display: inline-block; width: .55em; height: 1.1em; margin-left: 2px;
+            background: var(--green); vertical-align: text-bottom;
+            animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem clamp(1.25rem, 4vw, 3rem);
+            transition: background .3s, border-color .3s, padding .3s;
+            border-bottom: 1px solid transparent;
+        }
+        .nav.scrolled { background: rgba(7, 9, 13, .82); backdrop-filter: blur(12px); border-color: var(--line); padding-block: .7rem; }
+        .brand { font-family: var(--mono); font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; color: var(--text); }
+        .brand-cursor { display: inline-block; width: .5em; height: 1.05em; margin-left: 4px; background: var(--red); vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+        .brand .path { color: var(--muted); font-weight: 400; }
+        .nav-links { display: flex; gap: .25rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--mono); font-size: .8rem; color: var(--muted);
+            padding: .45rem .75rem; border-radius: 6px; transition: color .2s, background .2s;
+        }
+        .nav-links a span { color: var(--green); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--panel); }
+        .nav-cta {
+            font-family: var(--mono); font-size: .78rem; display: inline-flex; align-items: center; gap: .5rem;
+            padding: .5rem .9rem; border-radius: 6px; border: 1px solid var(--line-2); color: var(--text);
+        }
+        .nav-cta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: ping 2s infinite; }
+        @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(62,230,160,.6); } 70%,100% { box-shadow: 0 0 0 8px rgba(62,230,160,0); } }
+        .nav-cta:hover { border-color: var(--green); }
+        .burger { display: none; background: none; border: 1px solid var(--line-2); color: var(--text); width: 40px; height: 40px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+
+        /* ---------- Layout ---------- */
+        section { padding: 7rem clamp(1.25rem, 4vw, 3rem); position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .sec-head { margin-bottom: 3.5rem; }
+        .sec-label { font-family: var(--mono); font-size: .8rem; color: var(--green); margin-bottom: .75rem; display: block; }
+        .sec-label .c { color: var(--dim); }
+        .sec-title { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; letter-spacing: -1px; }
+        .sec-sub { color: var(--muted); max-width: 560px; margin-top: 1rem; }
+
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* Window chrome (shared) */
+        .win { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+        .win-bar {
+            display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem;
+            background: var(--bg-2); border-bottom: 1px solid var(--line);
+            font-family: var(--mono); font-size: .75rem; color: var(--dim);
+        }
+        .win-dots { display: flex; gap: 6px; margin-right: .5rem; }
+        .win-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-2); }
+        .win-dots i:nth-child(1) { background: #ff5f57; } .win-dots i:nth-child(2) { background: #febc2e; } .win-dots i:nth-child(3) { background: #28c840; }
+
+        /* ---------- Hero ---------- */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 7rem; }
+        .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; }
+        .prompt { font-family: var(--mono); font-size: .9rem; color: var(--muted); margin-bottom: 1.25rem; }
+        .prompt .u { color: var(--green); } .prompt .h { color: var(--blue); }
+        .hero h1 {
+            font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -2px;
+            font-size: clamp(2.6rem, 6.2vw, 4.8rem); margin-bottom: 1.25rem;
+        }
+        .hero h1 .last { color: var(--red); }
+        .role-line { font-family: var(--mono); font-size: clamp(1rem, 2vw, 1.2rem); margin-bottom: 1.5rem; min-height: 1.6em; }
+        .role-line .k { color: var(--purple); } .role-line .s { color: var(--yellow); }
+        .hero p.lead { color: var(--muted); font-size: 1.05rem; max-width: 520px; margin-bottom: 2rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; }
+        .cv-line { display: inline-block; font-family: var(--mono); font-size: .88rem; color: var(--text); padding: .3rem 0; margin-bottom: 2rem; }
+        .cv-line .d { color: var(--green); }
+        .cv-line .f { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+        .cv-line .c { color: var(--muted); font-size: .76rem; margin-left: .6rem; }
+        .cv-line:hover .f { text-decoration-thickness: 2px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: .6rem; cursor: pointer;
+            font-family: var(--mono); font-size: .85rem; font-weight: 500;
+            padding: .9rem 1.4rem; border-radius: 8px; border: 1px solid transparent;
+            transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+        }
+        .btn-primary { background: var(--green); color: #04130c; }
+        .btn-primary:hover { background: #5cebb2; }
+        .btn-ghost { background: transparent; border-color: var(--line-2); color: var(--text); }
+        .btn-ghost:hover { border-color: var(--muted); }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+        .hero-meta span { display: inline-flex; align-items: center; gap: .4rem; }
+        .hero-meta i { color: var(--green); font-size: 1rem; }
+
+        .editor { box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(62,230,160,.04); position: relative; }
+        .editor::before {
+            content: ''; position: absolute; inset: -1px; border-radius: var(--radius); padding: 1px; pointer-events: none;
+            background: linear-gradient(140deg, rgba(62,230,160,.5), transparent 40%, transparent 60%, rgba(255,77,106,.4));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+        }
+        .tabs { display: flex; background: var(--bg-2); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .75rem; }
+        .tab { padding: .6rem 1rem; color: var(--dim); border-right: 1px solid var(--line); display: flex; align-items: center; gap: .4rem; }
+        .tab.on { color: var(--text); background: var(--panel); box-shadow: inset 0 2px 0 var(--green); }
+        .tab .ts { color: var(--blue); } .tab .py { color: var(--yellow); }
+        .code {
+            font-family: var(--mono); font-size: .84rem; line-height: 1.75; padding: 1.1rem 0;
+            min-height: 330px; counter-reset: ln; overflow-x: auto;
+        }
+        .cl { white-space: pre; padding-right: 1rem; min-height: 1.75em; }
+        .cl::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 3rem; padding-right: 1rem; text-align: right; color: var(--dim); opacity: .6; }
+        .t-c { color: #5c6f87; font-style: italic; } .t-k { color: var(--purple); } .t-v { color: var(--blue); }
+        .t-p { color: #e6edf3; } .t-s { color: #a5e3a1; } .t-x { color: var(--muted); } .t-f { color: var(--yellow); } .t-n { color: #f78c6c; }
+        .term {
+            border-top: 1px solid var(--line); background: var(--bg-2); padding: .8rem 1rem;
+            font-family: var(--mono); font-size: .78rem; min-height: 4.6em; color: var(--muted);
+        }
+        .term .ok { color: var(--green); } .term .u { color: var(--green); }
+        .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: .7rem; color: var(--dim); display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+        .scroll-hint i { animation: bob 1.8s ease-in-out infinite; font-size: 1rem; }
+        @keyframes bob { 50% { transform: translateY(5px); } }
+
+        /* ---------- About ---------- */
+        .about-grid { display: grid; grid-template-columns: 380px 1fr; gap: 4.5rem; align-items: center; }
+        .photo-frame { position: relative; aspect-ratio: 4/5; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); filter: grayscale(.25) contrast(1.05); display: block; }
+        .photo-frame::after { /* scanlines */
+            content: ''; position: absolute; inset: 0; border-radius: var(--radius); pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+            mix-blend-mode: multiply;
+        }
+        .photo-frame .scan {
+            position: absolute; left: 0; right: 0; height: 70px; border-radius: var(--radius); pointer-events: none;
+            background: linear-gradient(180deg, transparent, rgba(62,230,160,.18), transparent);
+            animation: scan 4.5s ease-in-out infinite;
+        }
+        @keyframes scan { 0%,100% { top: 0; } 50% { top: calc(100% - 70px); } }
+        .corner { position: absolute; width: 26px; height: 26px; border: 2px solid var(--green); }
+        .corner.tl { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
+        .corner.tr { top: -10px; right: -10px; border-left: 0; border-bottom: 0; }
+        .corner.bl { bottom: -10px; left: -10px; border-right: 0; border-top: 0; }
+        .corner.br { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
+        .id-tag {
+            position: absolute; left: 1rem; bottom: 1rem; right: 1rem;
+            background: rgba(7,9,13,.82); backdrop-filter: blur(8px); border: 1px solid var(--line-2);
+            border-radius: 8px; padding: .65rem .85rem; font-family: var(--mono); font-size: .72rem; color: var(--muted);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .id-tag b { color: var(--green); font-weight: 500; }
+        .about-text p { color: var(--muted); margin-bottom: 1.1rem; font-size: 1.02rem; }
+        .about-text p strong { color: var(--text); font-weight: 500; }
+        .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+        .duo-card { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; background: var(--panel); }
+        .duo-card h4 { font-family: var(--mono); font-size: .85rem; font-weight: 500; margin-bottom: .35rem; display: flex; align-items: center; gap: .5rem; }
+        .duo-card p { font-size: .88rem; margin: 0; }
+        .duo-card.dev h4 { color: var(--green); } .duo-card.sec h4 { color: var(--red); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .stat { border-left: 2px solid var(--line-2); padding-left: 1rem; }
+        .stat b { font-family: var(--display); font-size: 2.2rem; line-height: 1; display: block; }
+        .stat b em { font-style: normal; color: var(--green); }
+        .stat span { font-family: var(--mono); font-size: .72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* ---------- Projects ---------- */
+        .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; font-family: var(--mono); font-size: .82rem; }
+        .filters .cmd { color: var(--dim); padding: .5rem 0; margin-right: .5rem; }
+        .filters .cmd b { color: var(--green); font-weight: 400; }
+        .fbtn { background: none; border: 1px solid var(--line-2); color: var(--muted); padding: .45rem .9rem; border-radius: 6px; cursor: pointer; font: inherit; transition: all .2s; }
+        .fbtn:hover { color: var(--text); border-color: var(--text); }
+        .fbtn.on { color: var(--bg); background: var(--green); border-color: var(--green); }
+        .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .proj {
+            display: flex; flex-direction: column; position: relative;
+            transition: transform .3s, border-color .3s, opacity .3s;
+        }
+        .proj::after { /* spotlight */
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(62,230,160,.08), transparent 40%);
+        }
+        .proj.sec::after { background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(255,77,106,.08), transparent 40%); }
+        .proj:hover { transform: translateY(-6px); border-color: var(--line-2); }
+        .proj:hover::after { opacity: 1; }
+        .proj:hover .icon { transform: scale(1.08) rotate(-4deg); }
+        .proj.hide { display: none; }
+        .proj-cta {
+            grid-column: span 3; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .9rem;
+            padding: 2.2rem; border: 1px dashed var(--red); border-radius: var(--radius); background: var(--bg-2);
+        }
+        .projects[data-filter="sec"] .proj-cta { grid-column: span 1; }
+        .projects[data-filter="dev"] .proj-cta { grid-column: span 2; }
+        .proj-cta .cmd { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+        .proj-cta .cmd b { color: var(--red); font-weight: 500; }
+        .proj-cta h3 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 600; }
+        .proj-cta p { color: var(--muted); max-width: 460px; }
+        .proj-visual {
+            height: 150px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+            display: grid; place-items: center;
+            background:
+                radial-gradient(circle at 30% 20%, var(--green-d), transparent 60%),
+                var(--bg-2);
+        }
+        .proj.sec .proj-visual { background: radial-gradient(circle at 30% 20%, var(--red-d), transparent 60%), var(--bg-2); }
+        .proj-visual pre {
+            position: absolute; inset: 0; padding: .8rem 1rem; font-family: var(--mono); font-size: .62rem; line-height: 1.55;
+            color: var(--dim); opacity: .55; overflow: hidden; white-space: pre;
+        }
+        .proj-visual .icon {
+            position: relative; width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center;
+            font-size: 1.9rem; background: var(--panel); border: 1px solid var(--line-2); color: var(--green);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,.8);
+            transition: transform .4s;
+        }
+        .proj.sec .icon { color: var(--red); }
+        .proj-body { padding: 1.3rem 1.3rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+        .proj-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; font-family: var(--mono); font-size: .72rem; }
+        .badge { padding: .2rem .55rem; border-radius: 4px; border: 1px solid; }
+        .badge.dev { color: var(--green); border-color: rgba(62,230,160,.35); background: var(--green-d); }
+        .badge.sec { color: var(--red); border-color: rgba(255,77,106,.35); background: var(--red-d); }
+        .proj-num { color: var(--dim); }
+        .proj h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 600; margin-bottom: .4rem; }
+        .proj p { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; flex: 1; }
+        .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+        .tags span { font-family: var(--mono); font-size: .7rem; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); padding: .2rem .55rem; border-radius: 4px; }
+        .proj-foot { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; }
+        .proj-status { font-family: var(--mono); font-size: .7rem; color: var(--dim); display: inline-flex; align-items: center; gap: .35rem; }
+        .proj-link { background: none; border: 0; cursor: pointer; padding: 0;
+            font-family: var(--mono); font-size: .8rem; color: var(--text); display: inline-flex; align-items: center; gap: .4rem; position: relative; z-index: 1; }
+        .proj-link:hover { color: var(--green); }
+        .proj.sec .proj-link:hover { color: var(--red); }
+
+        .proj-actions { display: inline-flex; gap: 1rem; }
+        .proj-visual, .proj h3 { cursor: pointer; }
+
+        /* ---------- Case study modal ---------- */
+        dialog.case {
+            width: min(880px, 94vw); max-height: 88vh; margin: auto; padding: 0;
+            background: var(--panel); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius);
+            box-shadow: 0 40px 120px -30px rgba(0,0,0,.9); overflow: hidden;
+        }
+        dialog.case[open] { animation: caseIn .35s cubic-bezier(.2,.8,.2,1); }
+        @keyframes caseIn { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+        dialog.case::backdrop { background: rgba(4, 6, 9, .78); backdrop-filter: blur(4px); }
+        .case .win-bar { justify-content: space-between; }
+        .case-close { background: none; border: 1px solid var(--line-2); color: var(--muted); border-radius: 6px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; font-size: 1rem; }
+        .case-close:hover { color: var(--text); border-color: var(--muted); }
+        .case-scroll { overflow-y: auto; max-height: calc(88vh - 48px); padding: 2.2rem clamp(1.25rem, 4vw, 2.6rem) 2.4rem; }
+        .case-head .badge { font-family: var(--mono); font-size: .72rem; }
+        .case-head h2 { font-family: var(--display); font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -1px; margin: .8rem 0 .6rem; }
+        .case-head .lead { color: var(--muted); font-size: 1.02rem; max-width: 640px; }
+        .case-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.6rem 0 .4rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .case-meta div span { display: block; font-family: var(--mono); font-size: .68rem; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .2rem; }
+        .case-meta div b { font-weight: 500; font-size: .9rem; }
+        .case-sec { margin-top: 2rem; padding: 0; }
+        .case-sec h3 { font-family: var(--mono); font-size: .85rem; font-weight: 500; color: var(--green); margin-bottom: .8rem; }
+        .case.sec .case-sec h3 { color: var(--red); }
+        .case-sec h3::before { content: '## '; color: var(--dim); }
+        .case-sec p { color: var(--muted); }
+        .case-sec ul { list-style: none; display: grid; gap: .55rem; }
+        .case-sec li { color: var(--muted); padding-left: 1.4rem; position: relative; }
+        .case-sec li::before { content: '▸'; position: absolute; left: 0; color: var(--green); }
+        .case.sec .case-sec li::before { color: var(--red); }
+        .case-sec li.shield::before { content: '◆'; color: var(--red); font-size: .75rem; top: .2rem; }
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .76rem; }
+        .flow span { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px; padding: .5rem .7rem; color: var(--text); }
+        .flow i { color: var(--dim); font-style: normal; }
+        .shots { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: .6rem; scroll-snap-type: x mandatory; }
+        .shot { flex: none; scroll-snap-align: start; margin: 0; }
+        .shot.wide { width: min(560px, 82%); }
+        .shot.phone { width: 190px; }
+        .shot a { display: block; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--bg-2); }
+        .shot a:hover { border-color: var(--muted); }
+        .shot img { display: block; width: 100%; height: auto; }
+        .shot.wide img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+        .shot figcaption { font-family: var(--mono); font-size: .7rem; color: var(--dim); margin-top: .45rem; }
+        .shots-note { font-family: var(--mono); font-size: .7rem; color: var(--dim); margin-top: .3rem; }
+        .case-cta { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; }
+        .case-cta p { font-family: var(--mono); font-size: .75rem; color: var(--dim); }
+        @media (max-width: 720px) { .case-meta { grid-template-columns: 1fr; gap: .6rem; } dialog.case { max-height: 92vh; } .case-scroll { max-height: calc(92vh - 48px); } }
+
+        /* ---------- Stack ---------- */
+        .stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .stack-card { padding: 1.6rem; }
+        .stack-card .win-bar { margin: -1.6rem -1.6rem 1.4rem; }
+        .stack-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+        .stack-head h3 { font-family: var(--mono); font-size: 1rem; font-weight: 500; }
+        .stack-head h3 .fn { color: var(--yellow); }
+        .stack-head .k { color: var(--purple); }
+        .stack-card.dev h3 .obj { color: var(--green); } .stack-card.sec h3 .obj { color: var(--red); }
+        .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .chip {
+            display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .78rem;
+            padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); color: var(--muted);
+            transition: all .2s;
+        }
+        .chip i { font-size: 1.05rem; }
+        .chip img { width: 18px; height: 18px; display: block; }
+
+        /* floating stack logos behind the hero */
+        .hero { position: relative; overflow: hidden; }
+        .hero > .container { position: relative; z-index: 1; }
+        .hero-logos { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .hero-logos span { position: absolute; width: 34px; height: 34px; opacity: .28; animation: drift var(--t) ease-in-out infinite; animation-delay: var(--dl); }
+        .hero-logos img { width: 100%; height: 100%; display: block; }
+        .hero-logos .txt { width: auto; height: auto; font-family: var(--mono); font-weight: 700; font-size: .8rem; color: var(--red); border: 1px solid rgba(255,77,106,.5); border-radius: 5px; padding: .15rem .4rem; }
+        @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--dx), var(--dy)); } }
+        @media (max-width: 720px) { .hero-logos span { width: 26px; height: 26px; opacity: .2; } }
+        .stack-card.dev .chip:hover { border-color: var(--green); color: var(--text); }
+        .stack-card.sec .chip:hover { border-color: var(--red); color: var(--text); }
+        .stack-card.tools .chip:hover { border-color: var(--blue); color: var(--text); }
+        .stack-card.soft .chip:hover { border-color: var(--yellow); color: var(--text); }
+        .stack-card.dev .chip i { color: var(--green); } .stack-card.sec .chip i { color: var(--red); }
+        .stack-card.tools .chip i { color: var(--blue); }
+        .stack-card.soft .chip i { color: var(--yellow); }
+        .stack-card.tools h3 .obj { color: var(--blue); } .stack-card.soft h3 .obj { color: var(--yellow); }
+        .stack-desc { color: var(--dim); font-family: var(--mono); font-size: .75rem; margin-bottom: 1.1rem; }
+
+        /* ---------- Git log timeline ---------- */
+        .gitlog { padding: 1.5rem 1.5rem 1rem; font-family: var(--mono); }
+        .gitlog .cmdline { font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem; }
+        .gitlog .cmdline .u { color: var(--green); }
+        .commit { position: relative; padding: 0 0 2rem 2.2rem; }
+        .commit::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: 0; width: 2px; background: var(--line-2); }
+        .commit:last-child::before { display: none; }
+        .commit .node { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--green); background: var(--bg); }
+        .commit.head .node { background: var(--green); box-shadow: 0 0 0 5px var(--green-d); }
+        .commit.sec .node { border-color: var(--red); }
+        .commit-line { font-size: .82rem; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: .35rem; }
+        .hash { color: var(--yellow); }
+        .ref { color: var(--blue); }
+        .ref b { color: var(--green); font-weight: 500; }
+        .date { color: var(--dim); }
+        .commit h3 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin-bottom: .2rem; }
+        .commit h3 .type { font-family: var(--mono); font-size: .85rem; font-weight: 400; color: var(--green); margin-right: .3rem; }
+        .commit.sec h3 .type { color: var(--red); }
+        .commit p { font-family: var(--sans); color: var(--muted); font-size: .92rem; }
+
+        /* ---------- Contact ---------- */
+        .contact-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem; align-items: stretch; }
+        .contact-code .code { min-height: auto; font-size: .86rem; }
+        .contact-code a.t-s { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s; }
+        .contact-code a.t-s:hover { text-decoration-color: currentColor; }
+        .run-line { display: flex; align-items: center; gap: .6rem; }
+        .run-btn {
+            font-family: var(--mono); font-size: .8rem; background: var(--green-d); color: var(--green);
+            border: 1px solid rgba(62,230,160,.35); padding: .25rem .65rem; border-radius: 5px; cursor: pointer; margin-left: 3rem;
+        }
+        .run-btn:hover { background: var(--green); color: var(--bg); }
+        .copy { cursor: pointer; background: none; border: 0; color: var(--dim); font-size: .9rem; vertical-align: middle; margin-left: .4rem; }
+        .copy:hover { color: var(--green); }
+        .shell { display: flex; flex-direction: column; }
+        .shell form { padding: 1.3rem; font-family: var(--mono); font-size: .84rem; display: flex; flex-direction: column; gap: 1rem; flex: 1; }
+        .shell .cmdline { color: var(--muted); }
+        .shell .cmdline .u { color: var(--green); }
+        .field label { display: block; color: var(--dim); font-size: .75rem; margin-bottom: .35rem; }
+        .field label b { color: var(--blue); font-weight: 400; }
+        .field input, .field textarea {
+            width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px;
+            color: var(--text); font-family: var(--mono); font-size: .85rem; padding: .7rem .8rem; resize: vertical;
+            transition: border-color .2s;
+        }
+        .field input:focus, .field textarea:focus { outline: none; border-color: var(--green); }
+        .field textarea { min-height: 120px; }
+        .shell .btn { align-self: flex-start; margin-top: auto; }
+        .form-out { color: var(--green); font-size: .78rem; min-height: 1.2em; }
+
+        /* ---------- Footer ---------- */
+        footer { border-top: 1px solid var(--line); padding: 2rem clamp(1.25rem, 4vw, 3rem); }
+        .foot { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; font-family: var(--mono); font-size: .78rem; color: var(--dim); }
+        .foot .u { color: var(--green); }
+        .socials { display: flex; gap: .5rem; }
+        .socials a { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; color: var(--muted); font-size: 1.1rem; transition: all .2s; }
+        .socials a:hover { color: var(--green); border-color: var(--green); }
+
+        .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translate(-50%, 20px); opacity: 0; z-index: 1500;
+            background: var(--panel-2); border: 1px solid var(--green); color: var(--green); font-family: var(--mono); font-size: .8rem;
+            padding: .6rem 1rem; border-radius: 8px; transition: all .3s; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .photo-frame { max-width: 340px; }
+            .projects { grid-template-columns: repeat(2, 1fr); }
+            .proj-cta, .projects[data-filter="dev"] .proj-cta { grid-column: span 1; }
+            .projects[data-filter="sec"] .proj-cta { grid-column: span 2; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 860px) {
+            .nav-links, .nav-cta { display: none; }
+            .burger { display: grid; place-items: center; }
+            .nav.open .nav-links {
+                display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(7,9,13,.97); border-bottom: 1px solid var(--line); padding: 1rem;
+            }
+            .nav.open .nav-links a { display: block; padding: .8rem 1rem; }
+            .nav.open { background: rgba(7,9,13,.97); }
+        }
+        @media (max-width: 720px) {
+            section { padding-block: 5rem; }
+            .projects, .stack-grid, .duo { grid-template-columns: 1fr; }
+            .projects .proj-cta, .projects[data-filter] .proj-cta { grid-column: auto; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .stat b { font-size: 1.7rem; }
+            .code { font-size: .74rem; }
+            .cl::before { width: 2.2rem; padding-right: .7rem; }
+            .run-btn { margin-left: 2.2rem; }
+            .scroll-hint { display: none; }
+            .tab:not(.on) { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <!-- ============ INTRO / LOADER ============ -->
+    <div id="loader" role="status" aria-live="polite">
+        <div class="ld-spinner" aria-hidden="true">
+            <svg viewBox="0 0 140 172">
+                <defs>
+                    <clipPath id="fpShape"><ellipse cx="70" cy="70" rx="47" ry="60"/></clipPath>
+                    <clipPath id="fpReveal"><rect class="fp-reveal" x="0" y="10" width="140" height="120"/></clipPath>
+                    <g id="fpRidges" fill="none" stroke-width="1.6" stroke-linecap="round">
+                <path d="M72.2 70.0 L72.3 70.4 L72.2 70.8 L72.1 71.2 L72.0 71.5 L71.7 71.8 L71.5 72.0 L71.2 72.2 L70.9 72.4 L70.7 72.5 L70.4 72.6 L70.1 72.7 L69.8 72.7 L69.5 72.6 L69.2 72.5 L68.9 72.3 L68.7 72.1 L68.4 71.9 L68.1 71.7 L67.9 71.4 L67.8 71.0 L67.7 70.6 L67.8 70.2 L67.8 69.8 L68.0 69.5 L68.1 69.1 L68.2 68.8 L68.3 68.5 L68.4 68.1 L68.6 67.8 L68.9 67.6 L69.2 67.4 L69.5 67.3 L69.8 67.2 L70.1 67.2 L70.4 67.3 L70.7 67.3 L71.0 67.5 L71.2 67.7 L71.5 68.0 L71.6 68.3 L71.8 68.6 L71.9 69.0 L72.0 69.3 L72.1 69.6 L72.2 70.0" stroke-dasharray="46 5 46 3 29 5 58 3 24 5 37 3"/>
+                <path d="M75.2 70.2 L75.2 71.2 L75.1 72.0 L74.7 72.9 L74.3 73.6 L73.8 74.2 L73.2 74.7 L72.7 75.2 L72.1 75.6 L71.5 76.0 L70.8 76.2 L70.2 76.3 L69.5 76.2 L68.8 76.1 L68.2 75.9 L67.5 75.6 L66.9 75.2 L66.3 74.7 L65.7 74.1 L65.4 73.3 L65.2 72.4 L65.2 71.5 L65.2 70.7 L65.4 69.8 L65.5 69.1 L65.6 68.3 L65.8 67.5 L66.0 66.7 L66.4 65.9 L66.9 65.3 L67.5 64.8 L68.1 64.4 L68.8 64.2 L69.5 64.0 L70.2 64.0 L70.9 64.1 L71.6 64.3 L72.2 64.7 L72.7 65.3 L73.2 65.9 L73.6 66.5 L73.9 67.2 L74.3 67.9 L74.7 68.6 L75.0 69.4 L75.2 70.2" stroke-dasharray="23 2 56 5 46 3 57 2 51 2 21 2"/>
+                <path d="M78.2 70.5 L78.0 71.9 L77.6 73.2 L77.0 74.4 L76.4 75.4 L75.7 76.4 L75.0 77.4 L74.2 78.2 L73.3 78.9 L72.3 79.4 L71.3 79.7 L70.3 79.9 L69.2 79.9 L68.1 79.8 L67.1 79.5 L66.0 79.1 L65.0 78.5 L64.1 77.5 L63.5 76.4 L63.1 75.0 L62.9 73.7 L62.9 72.4 L62.8 71.1 L62.8 69.9 L62.8 68.6 L62.9 67.3 L63.1 66.0 L63.6 64.7 L64.3 63.6 L65.1 62.7 L66.1 62.0 L67.1 61.5 L68.1 61.1 L69.2 60.8 L70.3 60.8 L71.3 61.0 L72.4 61.5 L73.3 62.2 L74.1 63.0 L74.8 63.8 L75.6 64.7 L76.3 65.6 L77.1 66.6 L77.7 67.8 L78.1 69.1 L78.2 70.5" stroke-dasharray="30 3 56 2 47 4 46 3 51 3 58 4"/>
+                <path d="M80.9 70.8 L80.5 72.6 L79.9 74.3 L79.2 75.8 L78.5 77.4 L77.7 78.8 L76.8 80.1 L75.7 81.3 L74.5 82.2 L73.2 82.9 L71.8 83.3 L70.4 83.6 L68.9 83.8 L67.4 83.7 L65.9 83.4 L64.5 82.6 L63.2 81.5 L62.3 80.0 L61.6 78.3 L61.1 76.6 L60.8 74.9 L60.5 73.3 L60.1 71.6 L59.9 69.9 L59.8 68.1 L59.9 66.2 L60.4 64.4 L61.2 62.9 L62.3 61.5 L63.4 60.3 L64.7 59.4 L66.0 58.6 L67.4 58.0 L68.9 57.7 L70.4 57.8 L71.8 58.3 L73.1 58.9 L74.3 59.8 L75.5 60.6 L76.7 61.5 L77.9 62.5 L79.1 63.7 L80.1 65.2 L80.7 66.9 L81.0 68.8 L80.9 70.8" stroke-dasharray="49 2 60 2 47 4 44 2 34 4 32 4"/>
+                <path d="M83.1 71.0 L82.7 73.2 L82.2 75.3 L81.6 77.4 L80.8 79.4 L79.9 81.3 L78.7 83.0 L77.3 84.4 L75.7 85.6 L74.1 86.5 L72.3 87.2 L70.5 87.7 L68.6 87.9 L66.6 87.7 L64.8 87.0 L63.1 85.7 L61.8 84.0 L60.7 82.1 L59.9 80.1 L59.1 78.2 L58.4 76.2 L57.6 74.3 L57.0 72.1 L56.6 69.8 L56.6 67.5 L57.1 65.2 L57.9 63.0 L59.0 61.1 L60.3 59.4 L61.8 58.0 L63.3 56.7 L65.0 55.7 L66.8 55.1 L68.6 54.9 L70.4 55.1 L72.2 55.7 L73.9 56.3 L75.5 57.0 L77.2 57.8 L78.9 58.7 L80.5 60.0 L81.9 61.8 L82.9 63.9 L83.4 66.2 L83.4 68.7 L83.1 71.0" stroke-dasharray="19 2 54 2 43 2 36 5 22 2 18 3"/>
+                <path d="M85.3 71.2 L85.1 73.9 L84.7 76.5 L84.2 79.1 L83.3 81.6 L82.1 83.9 L80.6 85.9 L78.9 87.6 L77.0 89.0 L75.0 90.3 L72.9 91.3 L70.6 91.9 L68.2 92.0 L66.0 91.3 L63.9 90.0 L62.1 88.2 L60.6 86.2 L59.3 84.1 L58.0 82.1 L56.7 80.0 L55.4 77.8 L54.3 75.4 L53.6 72.7 L53.4 69.8 L53.7 67.0 L54.5 64.3 L55.6 61.8 L57.0 59.5 L58.4 57.4 L60.1 55.6 L62.0 54.1 L64.1 53.0 L66.2 52.5 L68.4 52.3 L70.5 52.5 L72.6 52.8 L74.8 53.1 L76.9 53.6 L79.2 54.4 L81.3 55.7 L83.1 57.7 L84.4 60.1 L85.2 62.9 L85.5 65.7 L85.5 68.6 L85.3 71.2" stroke-dasharray="31 2 48 5 43 5 22 3 35 4 23 4"/>
+                <path d="M87.8 71.5 L87.9 74.6 L87.6 77.8 L86.9 80.8 L85.8 83.8 L84.3 86.4 L82.5 88.8 L80.6 90.9 L78.4 92.8 L76.0 94.4 L73.4 95.4 L70.7 95.8 L68.0 95.3 L65.5 94.1 L63.2 92.4 L61.2 90.4 L59.3 88.5 L57.4 86.6 L55.5 84.6 L53.6 82.3 L52.0 79.6 L50.9 76.5 L50.4 73.2 L50.6 69.8 L51.2 66.5 L52.2 63.5 L53.4 60.6 L54.8 57.8 L56.5 55.4 L58.5 53.3 L60.8 51.7 L63.2 50.6 L65.7 50.0 L68.1 49.6 L70.6 49.3 L73.2 49.1 L75.8 49.2 L78.6 49.7 L81.1 51.0 L83.4 53.1 L85.1 55.8 L86.2 58.9 L86.9 62.1 L87.4 65.3 L87.6 68.4 L87.8 71.5" stroke-dasharray="39 2 44 2 26 3 24 2 21 5 49 3"/>
+                <path d="M90.9 71.8 L91.0 75.4 L90.6 79.1 L89.6 82.6 L88.3 85.9 L86.6 89.0 L84.6 91.8 L82.3 94.4 L79.8 96.7 L76.9 98.2 L73.9 99.0 L70.8 98.8 L67.8 97.8 L65.0 96.4 L62.5 94.8 L60.0 93.2 L57.5 91.6 L54.9 89.8 L52.5 87.6 L50.3 84.7 L48.8 81.3 L48.0 77.5 L47.8 73.7 L48.2 69.9 L48.9 66.2 L49.9 62.7 L51.1 59.3 L52.7 56.2 L54.7 53.5 L57.1 51.3 L59.7 49.5 L62.3 48.2 L65.0 47.1 L67.8 46.1 L70.7 45.2 L73.8 44.8 L77.0 45.0 L80.1 46.2 L82.7 48.3 L84.9 51.2 L86.5 54.6 L87.7 58.0 L88.7 61.4 L89.6 64.8 L90.3 68.2 L90.9 71.8" stroke-dasharray="53 3 46 3 26 5 59 5 25 5 44 3"/>
+                <path d="M94.1 72.0 L94.1 76.2 L93.4 80.3 L92.3 84.3 L90.8 88.1 L89.0 91.7 L86.7 95.1 L84.1 97.9 L81.1 100.1 L77.7 101.3 L74.2 101.6 L70.8 101.1 L67.6 100.1 L64.6 99.1 L61.5 98.1 L58.4 97.0 L55.2 95.6 L52.1 93.4 L49.5 90.5 L47.5 86.9 L46.2 82.7 L45.7 78.4 L45.6 74.1 L45.9 69.9 L46.5 65.8 L47.4 61.8 L48.9 58.1 L50.8 54.7 L53.1 51.7 L55.7 49.3 L58.4 47.2 L61.3 45.2 L64.2 43.3 L67.4 41.7 L70.9 40.6 L74.5 40.5 L78.0 41.5 L81.2 43.6 L83.8 46.6 L86.0 50.0 L87.8 53.5 L89.4 57.0 L91.0 60.4 L92.4 64.0 L93.5 67.9 L94.1 72.0" stroke-dasharray="18 4 55 4 19 3 29 5 56 2 20 3"/>
+                <path d="M97.2 72.2 L97.0 77.0 L96.3 81.6 L95.1 86.1 L93.5 90.4 L91.4 94.5 L88.8 98.1 L85.6 100.9 L82.0 102.7 L78.2 103.5 L74.5 103.6 L70.9 103.5 L67.4 103.2 L63.8 103.0 L60.1 102.6 L56.3 101.6 L52.7 99.7 L49.5 96.8 L47.0 92.9 L45.3 88.5 L44.2 83.9 L43.6 79.2 L43.4 74.6 L43.4 69.9 L44.0 65.4 L45.1 61.0 L46.7 56.9 L48.9 53.2 L51.4 50.0 L54.0 46.9 L56.9 44.0 L59.9 41.2 L63.3 38.8 L67.0 37.1 L71.0 36.6 L75.0 37.3 L78.6 39.3 L81.8 42.2 L84.6 45.4 L87.1 48.7 L89.5 52.0 L91.8 55.4 L93.9 59.0 L95.7 63.1 L96.8 67.6 L97.2 72.2" stroke-dasharray="31 5 34 2 57 4 36 5 22 2 23 3"/>
+                <path d="M100.2 72.5 L99.9 77.7 L99.2 82.9 L97.9 87.9 L96.1 92.7 L93.5 97.0 L90.3 100.4 L86.5 102.9 L82.6 104.5 L78.7 105.5 L74.8 106.3 L71.0 107.1 L67.0 107.9 L62.8 108.2 L58.5 107.8 L54.3 106.1 L50.6 103.2 L47.6 99.3 L45.3 94.7 L43.6 89.9 L42.3 85.0 L41.4 80.0 L40.9 75.0 L40.8 70.0 L41.5 65.0 L42.8 60.2 L44.7 55.8 L46.9 51.6 L49.3 47.7 L51.9 43.8 L54.9 40.0 L58.4 36.8 L62.3 34.4 L66.7 33.4 L71.1 33.9 L75.2 35.6 L79.0 38.1 L82.4 40.9 L85.6 43.8 L88.8 46.6 L91.9 49.7 L94.8 53.3 L97.2 57.5 L98.9 62.2 L99.9 67.3 L100.2 72.5" stroke-dasharray="55 3 18 4 41 5 26 5 54 3 42 3"/>
+                <path d="M103.1 72.8 L102.9 78.5 L102.1 84.2 L100.6 89.7 L98.2 94.6 L95.0 98.8 L91.3 102.1 L87.3 104.6 L83.3 106.6 L79.4 108.5 L75.4 110.5 L71.1 112.3 L66.5 113.6 L61.8 113.7 L57.1 112.3 L52.9 109.6 L49.2 105.7 L46.3 101.1 L43.9 96.3 L41.8 91.3 L40.1 86.2 L38.9 81.0 L38.2 75.5 L38.3 70.0 L39.1 64.6 L40.5 59.4 L42.2 54.4 L44.2 49.5 L46.5 44.6 L49.4 40.0 L52.8 35.9 L57.0 32.9 L61.7 31.4 L66.5 31.4 L71.1 32.6 L75.4 34.5 L79.5 36.7 L83.4 38.8 L87.3 41.0 L91.1 43.7 L94.7 47.0 L97.8 51.2 L100.2 56.1 L101.8 61.4 L102.7 67.0 L103.1 72.7" stroke-dasharray="58 3 37 3 57 3 30 3 58 3 42 5"/>
+                <path d="M106.1 73.0 L105.9 79.3 L104.7 85.4 L102.6 91.0 L99.6 96.0 L96.0 100.1 L92.2 103.6 L88.4 106.8 L84.6 110.0 L80.5 113.2 L76.1 116.2 L71.3 118.3 L66.1 119.0 L60.9 118.0 L56.2 115.5 L51.9 111.8 L48.3 107.5 L45.1 102.9 L42.2 98.0 L39.7 93.0 L37.6 87.6 L36.3 81.9 L35.7 76.0 L35.8 70.0 L36.6 64.2 L37.7 58.4 L39.1 52.6 L40.9 46.8 L43.5 41.3 L47.0 36.4 L51.3 32.8 L56.2 30.7 L61.4 30.1 L66.4 30.5 L71.2 31.6 L75.7 32.7 L80.2 33.9 L84.8 35.3 L89.4 37.3 L93.7 40.3 L97.5 44.4 L100.6 49.3 L102.9 54.8 L104.5 60.7 L105.6 66.8 L106.1 73.0" stroke-dasharray="56 2 44 2 24 2 20 4 33 5 34 5"/>
+                <path d="M108.9 73.2 L108.3 79.9 L106.6 86.2 L103.9 92.0 L100.7 97.0 L97.3 101.6 L93.8 106.1 L90.3 110.6 L86.4 115.0 L82.0 119.1 L76.9 122.0 L71.4 123.3 L65.8 122.8 L60.5 120.7 L55.6 117.4 L51.2 113.6 L47.2 109.4 L43.5 105.0 L40.1 100.2 L37.2 94.9 L35.1 89.0 L33.7 82.8 L33.1 76.5 L33.0 70.0 L33.3 63.6 L34.0 57.0 L35.3 50.4 L37.6 44.1 L41.0 38.5 L45.4 34.1 L50.5 31.3 L55.9 29.9 L61.2 29.4 L66.3 29.3 L71.2 29.3 L76.3 29.3 L81.4 29.7 L86.6 31.0 L91.6 33.5 L96.1 37.3 L99.9 42.2 L102.9 47.7 L105.4 53.7 L107.2 60.0 L108.5 66.5 L108.9 73.2" stroke-dasharray="56 5 36 3 22 3 32 5 53 2 35 3"/>
+                <path d="M111.0 73.5 L109.9 80.4 L107.8 86.9 L105.2 92.9 L102.4 98.6 L99.5 104.2 L96.5 110.0 L92.9 115.7 L88.6 120.7 L83.4 124.5 L77.5 126.5 L71.5 126.5 L65.6 125.0 L60.2 122.4 L55.1 119.2 L50.3 115.8 L45.7 112.0 L41.5 107.7 L37.7 102.6 L34.7 96.7 L32.5 90.4 L31.0 83.8 L30.0 77.0 L29.4 70.0 L29.3 62.8 L30.0 55.5 L31.9 48.4 L35.1 42.1 L39.5 37.0 L44.7 33.3 L50.2 30.9 L55.6 29.2 L60.8 27.8 L66.0 26.3 L71.4 25.0 L77.0 24.4 L82.7 24.9 L88.4 26.8 L93.5 30.3 L98.0 34.9 L101.9 40.3 L105.2 46.2 L107.9 52.6 L109.9 59.3 L111.1 66.3 L111.0 73.5" stroke-dasharray="31 2 22 4 44 5 33 2 20 3 36 4"/>
+                <path d="M112.4 73.8 L111.1 80.9 L109.3 87.7 L107.4 94.4 L105.4 101.2 L103.0 108.1 L99.9 114.9 L95.7 120.9 L90.3 125.5 L84.2 128.1 L77.8 128.9 L71.5 128.1 L65.5 126.5 L59.8 124.3 L54.3 121.9 L49.0 119.0 L43.9 115.2 L39.3 110.5 L35.4 104.9 L32.3 98.6 L29.8 91.9 L27.7 84.9 L26.1 77.6 L25.2 69.9 L25.3 62.0 L26.7 54.2 L29.7 47.2 L34.0 41.3 L39.1 36.7 L44.4 33.1 L49.7 30.1 L54.8 27.1 L60.0 24.1 L65.6 21.5 L71.5 19.7 L77.7 19.3 L83.9 20.7 L89.7 23.7 L95.0 27.9 L99.7 32.9 L103.8 38.5 L107.5 44.7 L110.3 51.5 L112.2 58.7 L112.9 66.3 L112.4 73.7" stroke-dasharray="51 3 23 4 26 5 39 3 55 2 19 5"/>
+                <path d="M113.8 74.0 L113.1 81.5 L112.3 89.0 L111.3 96.8 L109.7 104.7 L107.0 112.5 L102.9 119.4 L97.6 124.7 L91.3 128.1 L84.6 129.7 L78.0 130.0 L71.6 129.6 L65.4 128.7 L59.2 127.5 L53.2 125.6 L47.4 122.6 L42.0 118.5 L37.2 113.3 L33.1 107.3 L29.5 100.7 L26.4 93.7 L23.7 86.2 L21.9 78.2 L21.3 69.8 L22.3 61.4 L25.0 53.7 L29.0 47.0 L33.7 41.3 L38.7 36.5 L43.5 32.0 L48.3 27.4 L53.4 22.9 L58.9 18.8 L65.1 15.9 L71.7 14.7 L78.3 15.3 L84.8 17.7 L90.7 21.3 L96.3 25.7 L101.3 30.9 L105.8 36.7 L109.6 43.3 L112.3 50.7 L113.8 58.4 L114.2 66.3 L113.8 74.0" stroke-dasharray="40 4 20 2 56 2 48 2 37 4 26 2"/>
+                <path d="M116.4 74.2 L116.8 82.4 L116.9 90.9 L116.1 99.7 L113.9 108.3 L110.1 116.0 L104.8 122.1 L98.4 126.4 L91.6 129.1 L84.8 130.7 L78.2 131.7 L71.6 132.3 L65.1 132.4 L58.5 131.7 L51.9 129.7 L45.8 126.3 L40.1 121.7 L35.0 116.1 L30.4 110.0 L26.1 103.2 L22.5 95.7 L19.8 87.5 L18.5 78.7 L19.0 69.8 L21.2 61.4 L24.7 53.8 L28.8 47.1 L33.0 40.9 L37.2 34.9 L41.4 28.8 L46.1 22.8 L51.5 17.5 L57.8 13.4 L64.7 11.3 L71.8 11.1 L78.8 12.6 L85.4 15.4 L91.7 19.1 L97.6 23.5 L103.0 28.8 L107.6 35.1 L111.2 42.3 L113.6 50.2 L115.1 58.2 L115.9 66.3 L116.4 74.2" stroke-dasharray="22 5 52 4 20 3 39 4 23 5 22 5"/>
+                <path d="M120.8 74.5 L122.0 83.6 L122.1 93.0 L120.4 102.3 L116.8 110.8 L111.6 117.8 L105.3 123.1 L98.6 127.0 L91.9 130.1 L85.2 132.6 L78.6 134.9 L71.7 136.5 L64.7 137.1 L57.6 136.1 L50.7 133.6 L44.2 129.8 L38.2 125.0 L32.5 119.5 L27.2 113.1 L22.5 105.8 L18.9 97.5 L17.0 88.5 L16.8 79.1 L18.4 70.0 L21.1 61.6 L24.3 53.9 L27.5 46.5 L30.7 39.1 L34.2 31.6 L38.3 24.2 L43.5 17.6 L49.8 12.5 L56.9 9.4 L64.4 8.3 L71.8 8.8 L79.1 10.5 L86.1 13.1 L92.8 16.6 L99.0 21.2 L104.5 27.0 L109.0 34.0 L112.4 41.6 L115.0 49.7 L117.1 57.7 L119.1 66.0 L120.8 74.5" stroke-dasharray="19 5 54 2 57 5 42 2 56 2 23 2"/>
+                <path d="M126.3 74.8 L127.1 84.7 L126.0 94.7 L122.8 103.9 L117.8 111.8 L111.8 118.2 L105.4 123.5 L99.0 128.1 L92.7 132.4 L86.1 136.4 L79.2 139.6 L71.9 141.5 L64.3 141.7 L56.8 140.3 L49.6 137.5 L42.6 133.6 L35.9 128.9 L29.6 123.2 L24.0 116.2 L19.6 108.0 L16.8 98.7 L16.0 89.0 L16.6 79.4 L18.3 70.3 L20.3 61.7 L22.3 53.2 L24.3 44.6 L26.8 35.8 L30.3 27.2 L35.2 19.5 L41.4 13.4 L48.7 9.3 L56.4 7.1 L64.2 6.4 L71.9 6.8 L79.5 8.2 L86.8 10.6 L93.8 14.3 L100.1 19.4 L105.5 25.8 L110.1 33.0 L113.9 40.7 L117.5 48.5 L120.9 56.7 L124.0 65.3 L126.3 74.7" stroke-dasharray="58 2 34 5 39 5 55 5 46 5 52 2"/>
+                    </g>
+                </defs>
+                <g clip-path="url(#fpShape)">
+                    <use href="#fpRidges" stroke="#263244"/>
+                    <g clip-path="url(#fpReveal)"><use href="#fpRidges" stroke="#e6edf3"/></g>
+                </g>
+                <rect class="fp-laser" x="16" y="9" width="108" height="2" rx="1" fill="#ff4d6a"/>
+                <text x="70" y="162" text-anchor="middle" class="fp-label">JJW</text>
+            </svg>
+        </div>
+        <div class="ld-log" id="ldLog"></div>
+        <div class="ld-title" id="ldTitle"></div>
+        <div class="ld-sum">
+            <div class="ld-sum-lbl">sha256 · vérification d'intégrité</div>
+            <div class="ld-hash" id="ldHash"></div>
+            <div class="ld-meta"><span id="ldStatus">en cours…</span><span id="ldPct">0%</span></div>
+        </div>
+        <button class="ld-skip" id="ldSkip">passer [Échap]</button>
+    </div>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow" id="glow"></div>
+    <div class="toast" id="toast"></div>
+
+    <!-- ============ NAV ============ -->
+    <nav class="nav" id="nav">
+        <a href="#top" class="brand" aria-label="Accueil">
+            <span>wabo<span class="path">:~$</span><span class="brand-cursor"></span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#profil"><span>01.</span>profil</a></li>
+            <li><a href="#projets"><span>02.</span>projets</a></li>
+            <li><a href="#stack"><span>03.</span>stack</a></li>
+            <li><a href="#parcours"><span>04.</span>parcours</a></li>
+            <li><a href="#contact"><span>05.</span>contact</a></li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu"><i class="ph ph-list"></i></button>
+    </nav>
+
+    <main id="top">
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <div class="hero-logos" id="heroLogos" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div>
+                    <div class="prompt"><span class="u">visiteur</span>@<span class="h">wabo.dev</span>:~$ whoami</div>
+                    <h1>Joachim Jovin<br><span class="last">Wabo</span></h1>
+                    <div class="role-line"><span class="k">const</span> role = <span class="s">"<span id="role"></span>"</span><span class="caret"></span></div>
+                    <p class="lead">Ingénieur en génie logiciel et cybersécurité. Je conçois des applications robustes en intégrant la sécurité dès la conception : <em>build</em> côté dev, <em>break &amp; defend</em> côté sécu.</p>
+                    <div class="hero-actions">
+                        <a href="#projets" class="btn btn-primary"><i class="ph ph-terminal-window"></i> ./voir_projets</a>
+                        <a href="#contact" class="btn btn-ghost"><i class="ph ph-paper-plane-tilt"></i> me contacter</a>
+                    </div>
+                    <a class="cv-line" href="./assets/cv-joachim-jovin-wabo.pdf" download="CV-Joachim-Jovin-Wabo.pdf" aria-label="Télécharger mon CV en PDF"><span class="d">$</span> wget <span class="f">cv-wabo.pdf</span><span class="c"># télécharger mon CV</span></a>
+                    <div class="hero-meta">
+                        <span><i class="ph ph-map-pin"></i>Douala, Cameroun</span>
+                        <span><i class="ph ph-globe-hemisphere-west"></i>Remote worldwide</span>
+                        <span><i class="ph ph-shield-check"></i>Secure by design</span>
+                    </div>
+                </div>
+
+                <div class="win editor" aria-label="Éditeur de code animé">
+                    <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/portfolio - code</div>
+                    <div class="tabs">
+                        <div class="tab on"><span class="ts">TS</span> profile.ts</div>
+                        <div class="tab"><span class="py">PY</span> audit.py</div>
+                    </div>
+                    <div class="code" id="heroCode"></div>
+                    <div class="term" id="heroTerm"></div>
+                </div>
+            </div>
+            <a href="#profil" class="scroll-hint" aria-label="Défiler"><span>scroll</span><i class="ph ph-caret-double-down"></i></a>
+        </section>
+
+        <!-- ============ PROFIL ============ -->
+        <section id="profil">
+            <div class="container about-grid">
+                <div class="photo-frame reveal">
+                    <img src="./photo.jpg" alt="Portrait de Joachim Jovin Wabo" loading="lazy" width="900" height="1043">
+                    <div class="scan"></div>
+                    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+                    <div class="id-tag"><span>ID: <b>JJW-0x1F</b></span><span>accès: <b>autorisé</b></span></div>
+                </div>
+                <div class="about-text reveal">
+                    <span class="sec-label"><span class="c">//</span> 01. profil</span>
+                    <h2 class="sec-title" data-scramble>Deux mondes,<br>un seul objectif.</h2>
+                    <p style="margin-top:1.5rem">Je suis en fin de <strong>cycle ingénieur en génie logiciel</strong>, avec une spécialisation en <strong>cybersécurité</strong>. Mon approche : écrire du code qui fonctionne, qui passe à l'échelle et qui résiste aux menaces modernes.</p>
+                    <p>Je développe des applications web, desktop et des API, puis je les teste comme le ferait un attaquant pour trouver les failles avant qu'elles ne soient exploitées.</p>
+                    <div class="duo">
+                        <div class="duo-card dev"><h4><i class="ph ph-code"></i> dev.build()</h4><p>Applications web, API REST, outils desktop .NET.</p></div>
+                        <div class="duo-card sec"><h4><i class="ph ph-shield-warning"></i> sec.defend()</h4><p>Audit, pentest white hat, référentiel OWASP.</p></div>
+                    </div>
+                    <div class="stats">
+                        <div class="stat"><b><span data-count="5">0</span><em>+</em></b><span>Années de formation</span></div>
+                        <div class="stat"><b><span data-count="9">0</span><em>+</em></b><span>Projets réalisés</span></div>
+                        <div class="stat"><b><span data-count="2">0</span></b><span>Domaines d'expertise</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJETS ============ -->
+        <section id="projets">
+            <div class="container">
+                <div class="sec-head reveal">
+                    <span class="sec-label"><span class="c">//</span> 02. projets</span>
+                    <h2 class="sec-title" data-scramble>Projets sélectionnés</h2>
+                    <p class="sec-sub">Une sélection de travaux entre développement logiciel et sécurité offensive / défensive.</p>
+                </div>
+
+                <div class="filters reveal" role="group" aria-label="Filtrer les projets">
+                    <span class="cmd"><b>$</b> ls projets/ --filter=</span>
+                    <button class="fbtn on" data-filter="all">all</button>
+                    <button class="fbtn" data-filter="sec">cybersécurité</button>
+                    <button class="fbtn" data-filter="dev">génie-logiciel</button>
+                </div>
+
+                <div class="projects" data-filter="all">
+                    <article class="win proj sec reveal" data-cat="sec" data-id="ai-lab">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/pentest-agent-lab</div>
+                        <div class="proj-visual"><pre>$ agent run --mission web-audit
+[*] cible : 192.168.40.129 (lab isolé)
+[+] nmap  : 3 services exposés
+[+] nuclei: 2 alertes moyennes
+[ai] analyse des preuves…
+[✓] rapport généré → reports/</pre><div class="icon"><i class="ph ph-robot"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge sec">cybersécurité</span><span class="proj-num">01</span></div>
+                            <h3>AI Security Lab - Pentest Agent</h3>
+                            <p>Agent IA white hat qui mène des audits web dans un labo isolé (VM Kali vers une cible Ubuntu) : missions, base de connaissances, collecte de preuves et rapports d&#x27;audit générés par IA.</p>
+                            <div class="tags"><span>Python</span><span>FastAPI</span><span>n8n</span><span>Nmap</span><span>Nuclei</span><span>Kali Linux</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>stage NMD · confidentiel</span><button type="button" class="proj-link" data-case="ai-lab">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj sec reveal" data-cat="sec" data-id="waf-ml">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/waf-ml-detection</div>
+                        <div class="proj-visual"><pre>GET /search?q=&#x27; OR 1=1--
+→ ModSecurity CRS : score 8
+→ modèle ML      : malveillant (0.97)
+→ SHAP : q[&#x27; OR] +0.41, q[--] +0.22
+[BLOCK] SQL injection détectée</pre><div class="icon"><i class="ph ph-shield-check"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge sec">cybersécurité</span><span class="proj-num">02</span></div>
+                            <h3>Détection explicable des attaques Web</h3>
+                            <p>Système hybride qui combine ModSecurity / OWASP CRS et un modèle de machine learning pour classer les requêtes HTTP, avec des alertes expliquées par SHAP et des exigences issues de l&#x27;OWASP ASVS.</p>
+                            <div class="tags"><span>ModSecurity</span><span>OWASP CRS</span><span>Machine Learning</span><span>SHAP</span><span>OWASP ZAP</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>projet en cours</span><button type="button" class="proj-link" data-case="waf-ml">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="guestflow">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/guestflow</div>
+                        <div class="proj-visual"><pre>POST /api/v1/orders
+{ &quot;event&quot;: &quot;concert-douala&quot;,
+  &quot;qty&quot;: 2, &quot;pay&quot;: &quot;mobile_money&quot; }
+→ 201 · billets envoyés (WhatsApp)
+scanner PWA : mode hors-ligne ✓</pre><div class="icon"><i class="ph ph-ticket"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">03</span></div>
+                            <h3>GuestFlow</h3>
+                            <p>SaaS de billetterie pour organisateurs d&#x27;événements : paiement mobile money et carte, billets envoyés par email ou WhatsApp, contrôle d&#x27;accès le jour J, même hors-ligne.</p>
+                            <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Next.js</span><span>Docker</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>dépôt privé</span><button type="button" class="proj-link" data-case="guestflow">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="njangi">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/njangi</div>
+                        <div class="proj-visual"><pre>const { data } = useQuery({
+  queryKey: [&#x27;tontine&#x27;, id],
+  queryFn: () =&gt; supabase
+    .from(&#x27;cotisations&#x27;)
+    .select(&#x27;*, membre(*)&#x27;),
+});</pre><div class="icon"><i class="ph ph-users-three"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">04</span></div>
+                            <h3>Njangi</h3>
+                            <p>Application mobile de gestion de tontines : groupes et membres, suivi des cotisations avec reçus de paiement, tirage au sort des bénéficiaires.</p>
+                            <div class="tags"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>React Query</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>dépôt privé</span><button type="button" class="proj-link" data-case="njangi">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="stock">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/gestion-stock</div>
+                        <div class="proj-visual"><pre>@PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)
+@PostMapping(&quot;/api/produits&quot;)
+public ProduitDto creer(
+    @Valid @RequestBody ProduitDto p) {
+  return service.creer(p);
+}</pre><div class="icon"><i class="ph ph-package"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">05</span></div>
+                            <h3>API de gestion de stock</h3>
+                            <p>API REST en architecture microservices : authentification JWT avec Spring Security, découverte de services Eureka, documentation OpenAPI, conteneurisation Docker et pipeline Jenkins.</p>
+                            <div class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>JWT</span><span>Docker</span><span>Jenkins</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>dépôt privé</span><button type="button" class="proj-link" data-case="stock">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="erp">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/erp-rh</div>
+                        <div class="proj-visual"><pre>public partial class
+  NouvelleDemandeCongeDialog : Window
+{
+  var solde = SanctVacDAL
+    .CalculerSolde(employeId);
+}</pre><div class="icon"><i class="ph ph-briefcase"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">06</span></div>
+                            <h3>ERP - module RH</h3>
+                            <p>ERP réalisé en groupe, où j&#x27;étais en charge des congés et des sanctions selon le droit du travail camerounais : demandes avec avis du chef, calcul des soldes, dossiers disciplinaires, documents.</p>
+                            <div class="tags"><span>C#</span><span>WPF</span><span>.NET</span><span>SQL Server</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-lock-simple"></i>dépôt privé</span><button type="button" class="proj-link" data-case="erp">étude de cas <i class="ph ph-arrow-right"></i></button></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="nkp">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/nkp-motors</div>
+                        <div class="proj-visual"><pre>filtrer({
+  categorie: 'SUV',
+  usage: 'hors-ville',
+  budgetMax: 60000
+});
+→ 2 véhicules · réserver via WhatsApp</pre><div class="icon"><i class="ph ph-car-profile"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">07</span></div>
+                            <h3>NKP Motors</h3>
+                            <p>Site de location de véhicules avec ou sans chauffeur à Douala, pensé mobile-first : filtres par catégorie, usage et budget, fiches détaillées avec tarifs, réservation instantanée via WhatsApp.</p>
+                            <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Mobile-first</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-globe-simple"></i>site en ligne</span><span class="proj-actions"><button type="button" class="proj-link" data-case="nkp">étude de cas <i class="ph ph-arrow-right"></i></button><a href="https://nkp-website.sitedevs.workers.dev/" target="_blank" rel="noopener" class="proj-link">démo <i class="ph ph-arrow-up-right"></i></a></span></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="ami">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/ami-invisible</div>
+                        <div class="proj-visual"><pre>const tirage = computeDraw(
+  participants,
+  exclusions,
+  secureRandom
+);
+→ chacun offre et reçoit 1 cadeau</pre><div class="icon"><i class="ph ph-gift"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">08</span></div>
+                            <h3>Ami Invisible</h3>
+                            <p>Application de tirage au sort de cadeaux pour familles et associations : groupes sans compte, exclusions, listes d'envies, invitations WhatsApp ou QR code et révélation secrète.</p>
+                            <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Tailwind CSS</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-globe-simple"></i>site en ligne</span><span class="proj-actions"><button type="button" class="proj-link" data-case="ami">étude de cas <i class="ph ph-arrow-right"></i></button><a href="https://ami-invisible.vercel.app/" target="_blank" rel="noopener" class="proj-link">démo <i class="ph ph-arrow-up-right"></i></a></span></div>
+                        </div>
+                    </article>
+                    <article class="win proj dev reveal" data-cat="dev" data-id="phyto">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/projets/phytodiag</div>
+                        <div class="proj-visual"><pre>POST /api/diagnostic
+{ culture: "tomate",
+  reponses: [...] }
+
+→ Mildiou de la tomate
+→ règles activées + sources</pre><div class="icon"><i class="ph ph-plant"></i></div></div>
+                        <div class="proj-body">
+                            <div class="proj-top"><span class="badge dev">génie logiciel</span><span class="proj-num">09</span></div>
+                            <h3>PhytoDiag</h3>
+                            <p>Système expert réalisé en équipe pour diagnostiquer les maladies du maïs, du manioc et de la tomate au Cameroun. J'ai développé l'API et l'interface web, et donné mon avis sur les règles.</p>
+                            <div class="tags"><span>Python</span><span>Flask</span><span>React</span><span>Vite</span><span>Système expert</span></div>
+                            <div class="proj-foot"><span class="proj-status"><i class="ph ph-globe-simple"></i>site en ligne</span><span class="proj-actions"><button type="button" class="proj-link" data-case="phyto">étude de cas <i class="ph ph-arrow-right"></i></button><a href="https://phytodiag.vercel.app/" target="_blank" rel="noopener" class="proj-link">démo <i class="ph ph-arrow-up-right"></i></a></span></div>
+                        </div>
+                    </article>
+                    <div class="proj-cta reveal">
+                        <span class="cmd"><b>$</b> mkdir ~/projets/le-votre</span>
+                        <h3>Votre projet ici ?</h3>
+                        <p>Une application à construire ou à sécuriser : parlons-en.</p>
+                        <button type="button" class="btn btn-ghost" id="ctaProject"><i class="ph ph-paper-plane-tilt"></i> proposer un projet</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STACK ============ -->
+        <section id="stack">
+            <div class="container">
+                <div class="sec-head reveal">
+                    <span class="sec-label"><span class="c">//</span> 03. stack</span>
+                    <h2 class="sec-title" data-scramble>Compétences &amp; outils</h2>
+                    <p class="sec-sub">Construire, sécuriser, livrer. Les technologies que j'utilise au quotidien.</p>
+                </div>
+                <div class="stack-grid">
+                    <div class="win stack-card dev reveal">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>stack/dev.ts</div>
+                        <div class="stack-head"><h3><span class="obj">dev</span>.<span class="fn">build</span>()</h3></div>
+                        <div class="stack-desc">// langages, frameworks &amp; bases de données</div>
+                        <div class="chips">
+                            <span class="chip"><img src="./assets/logos/python.svg" alt="" width="18" height="18" loading="lazy">Python</span>
+                            <span class="chip"><img src="./assets/logos/fastapi.svg" alt="" width="18" height="18" loading="lazy">FastAPI</span>
+                            <span class="chip"><img src="./assets/logos/php.svg" alt="" width="18" height="18" loading="lazy">PHP</span>
+                            <span class="chip"><img src="./assets/logos/javascript.svg" alt="" width="18" height="18" loading="lazy">JavaScript</span>
+                            <span class="chip"><img src="./assets/logos/typescript.svg" alt="" width="18" height="18" loading="lazy">TypeScript</span>
+                            <span class="chip"><img src="./assets/logos/react.svg" alt="" width="18" height="18" loading="lazy">React</span>
+                            <span class="chip"><img src="./assets/logos/nextjs.svg" alt="" width="18" height="18" loading="lazy">Next.js</span>
+                            <span class="chip"><img src="./assets/logos/reactnative.svg" alt="" width="18" height="18" loading="lazy">React Native</span>
+                            <span class="chip"><img src="./assets/logos/expo.svg" alt="" width="18" height="18" loading="lazy">Expo</span>
+                            <span class="chip"><img src="./assets/logos/nodejs.svg" alt="" width="18" height="18" loading="lazy">Node.js</span>
+                            <span class="chip"><img src="./assets/logos/java.svg" alt="" width="18" height="18" loading="lazy">Java</span>
+                            <span class="chip"><img src="./assets/logos/spring.svg" alt="" width="18" height="18" loading="lazy">Spring Boot</span>
+                            <span class="chip"><img src="./assets/logos/csharp.svg" alt="" width="18" height="18" loading="lazy">C#</span>
+                            <span class="chip"><img src="./assets/logos/dot-net.svg" alt="" width="18" height="18" loading="lazy">.NET / WPF</span>
+                            <span class="chip"><img src="./assets/logos/html5.svg" alt="" width="18" height="18" loading="lazy">HTML5</span>
+                            <span class="chip"><img src="./assets/logos/css3.svg" alt="" width="18" height="18" loading="lazy">CSS3</span>
+                            <span class="chip"><img src="./assets/logos/mysql.svg" alt="" width="18" height="18" loading="lazy">MySQL</span>
+                            <span class="chip"><img src="./assets/logos/postgresql.svg" alt="" width="18" height="18" loading="lazy">PostgreSQL</span>
+                            <span class="chip"><img src="./assets/logos/microsoftsqlserver.svg" alt="" width="18" height="18" loading="lazy">SQL Server</span>
+                            <span class="chip"><img src="./assets/logos/mongodb.svg" alt="" width="18" height="18" loading="lazy">MongoDB</span>
+                            <span class="chip"><img src="./assets/logos/redis.svg" alt="" width="18" height="18" loading="lazy">Redis</span>
+                            <span class="chip"><img src="./assets/logos/supabase.svg" alt="" width="18" height="18" loading="lazy">Supabase</span>
+                        </div>
+                    </div>
+                    <div class="win stack-card sec reveal">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>stack/sec.py</div>
+                        <div class="stack-head"><h3><span class="obj">sec</span>.<span class="fn">defend</span>()</h3></div>
+                        <div class="stack-desc"># audit, pentest &amp; bonnes pratiques</div>
+                        <div class="chips">
+                            <span class="chip"><img src="./assets/logos/kalilinux.svg" alt="" width="18" height="18" loading="lazy">Kali Linux</span>
+                            <span class="chip"><i class="ph ph-crosshair"></i>Nmap</span>
+                            <span class="chip"><i class="ph ph-atom"></i>Nuclei</span>
+                            <span class="chip"><i class="ph ph-bug-beetle"></i>Nikto</span>
+                            <span class="chip"><img src="./assets/logos/owasp.svg" alt="" width="18" height="18" loading="lazy">OWASP Top 10</span>
+                            <span class="chip"><i class="ph ph-skull"></i>Pentest white hat</span>
+                            <span class="chip"><i class="ph ph-clipboard-text"></i>Audit de sécurité</span>
+                            <span class="chip"><i class="ph ph-lock-key"></i>Secure coding</span>
+                        </div>
+                    </div>
+                    <div class="win stack-card tools reveal">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>stack/tools.sh</div>
+                        <div class="stack-head"><h3><span class="obj">tools</span>.<span class="fn">ship</span>()</h3></div>
+                        <div class="stack-desc"># outils &amp; méthodes</div>
+                        <div class="chips">
+                            <span class="chip"><img src="./assets/logos/git.svg" alt="" width="18" height="18" loading="lazy">Git</span>
+                            <span class="chip"><img src="./assets/logos/docker.svg" alt="" width="18" height="18" loading="lazy">Docker</span>
+                            <span class="chip"><img src="./assets/logos/jenkins.svg" alt="" width="18" height="18" loading="lazy">Jenkins</span>
+                            <span class="chip"><img src="./assets/logos/postman.svg" alt="" width="18" height="18" loading="lazy">Postman</span>
+                            <span class="chip"><img src="./assets/logos/n8n.svg" alt="" width="18" height="18" loading="lazy">n8n</span>
+                            <span class="chip"><i class="ph ph-stack"></i>Architecture MVC</span>
+                            <span class="chip"><i class="ph ph-arrows-clockwise"></i>Agile / Scrum</span>
+                        </div>
+                    </div>
+                    <div class="win stack-card soft reveal">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>stack/human.md</div>
+                        <div class="stack-head"><h3><span class="obj">human</span>.<span class="fn">collaborate</span>()</h3></div>
+                        <div class="stack-desc">&lt;!-- soft skills --&gt;</div>
+                        <div class="chips">
+                            <span class="chip"><i class="ph ph-crown-simple"></i>Leadership</span>
+                            <span class="chip"><i class="ph ph-brain"></i>Esprit critique</span>
+                            <span class="chip"><i class="ph ph-kanban"></i>Gestion de projet</span>
+                            <span class="chip"><i class="ph ph-users-three"></i>Travail d'équipe</span>
+                            <span class="chip"><i class="ph ph-puzzle-piece"></i>Résolution de problèmes</span>
+                            <span class="chip"><i class="ph ph-chats-circle"></i>Communication</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PARCOURS ============ -->
+        <section id="parcours">
+            <div class="container">
+                <div class="sec-head reveal">
+                    <span class="sec-label"><span class="c">//</span> 04. parcours</span>
+                    <h2 class="sec-title" data-scramble>Historique des commits</h2>
+                    <p class="sec-sub">Formation et expériences, du plus récent au plus ancien.</p>
+                </div>
+                <div class="win reveal">
+                    <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/carriere - git</div>
+                    <div class="gitlog">
+                        <div class="cmdline"><span class="u">$</span> git log --graph --pretty=parcours</div>
+
+                        <div class="commit head">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">a3f9c21</span><span class="ref">(<b>HEAD → main</b>)</span><span class="date">2022 - présent</span></div>
+                            <h3><span class="type">feat:</span>Cycle Ingénieur - Génie Logiciel</h3>
+                            <p>JFN-HUI Douala · Niveau 5 (2026 - 2027)</p>
+                        </div>
+                        <div class="commit sec">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">e82b1d4</span><span class="date">juil. - sept. 2026</span></div>
+                            <h3><span class="type">sec:</span>Stagiaire - Système d'analyse de sécurité automatisé</h3>
+                            <p>NMD - Nanosatellite Design · Laboratoire d'audit AI-WhiteHat (Python / FastAPI, n8n, Nmap, Nuclei, IA)</p>
+                        </div>
+                        <div class="commit">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">5c7a0f2</span><span class="date">2026</span></div>
+                            <h3><span class="type">cert:</span>IA générative · Les bases de l'IA</h3>
+                            <p>MTN Skills Academy × Microsoft Learn</p>
+                        </div>
+                        <div class="commit">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">b19e3c6</span><span class="date">2026</span></div>
+                            <h3><span class="type">cert:</span>Les fondamentaux d'Internet</h3>
+                            <p>MTN Skills Academy × GSMA</p>
+                        </div>
+                        <div class="commit">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">7be04d8</span><span class="date">juil. - sept. 2025</span></div>
+                            <h3><span class="type">work:</span>Stagiaire Génie Informatique - Chef d'équipe</h3>
+                            <p>SKILLCRAFT Summer Internship · Encadrement d'une équipe de développeurs, revues de code</p>
+                        </div>
+                        <div class="commit">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">c41e9a0</span><span class="date">mai 2025</span></div>
+                            <h3><span class="type">lead:</span>Encadreur académique PFE (cycle BTS)</h3>
+                            <p>JFN-HUI Douala · Mentorat technique d'un projet tech / électronique</p>
+                        </div>
+                        <div class="commit sec">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">9d2f6b3</span><span class="date">2024</span></div>
+                            <h3><span class="type">sec:</span>Introduction à la Cybersécurité</h3>
+                            <p>Cisco · OPSWAT · ICIP</p>
+                        </div>
+                        <div class="commit">
+                            <span class="node"></span>
+                            <div class="commit-line"><span class="hash">0e1a7f5</span><span class="date">2021 - 2022</span></div>
+                            <h3><span class="type">init:</span>Baccalauréat</h3>
+                            <p>Collège Le Djione, Bonabéri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact">
+            <div class="container">
+                <div class="sec-head reveal">
+                    <span class="sec-label"><span class="c">//</span> 05. contact</span>
+                    <h2 class="sec-title" data-scramble>Travaillons ensemble.</h2>
+                    <p class="sec-sub">Ouvert aux opportunités : freelance, stage, CDI ou collaboration. Réponse rapide garantie.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="win contact-code reveal">
+                        <div class="tabs"><div class="tab on"><span class="ts">JS</span> contact.js</div></div>
+                        <div class="code">
+<div class="cl"><span class="t-c">// contact.js - canal sécurisé</span></div>
+<div class="cl"><span class="t-k">const</span> <span class="t-v">contact</span> <span class="t-x">=</span> <span class="t-x">{</span></div>
+<div class="cl">  <span class="t-p">email</span><span class="t-x">:</span>    <a class="t-s" href="mailto:joachimjovinwabo@gmail.com">"joachimjovinwabo@gmail.com"</a><span class="t-x">,</span><button class="copy" data-copy="joachimjovinwabo@gmail.com" aria-label="Copier l'email"><i class="ph ph-copy"></i></button></div>
+<div class="cl">  <span class="t-p">phone</span><span class="t-x">:</span>    <a class="t-s" href="tel:+237695605614">"+237 6 95 60 56 14"</a><span class="t-x">,</span></div>
+<div class="cl">  <span class="t-p">linkedin</span><span class="t-x">:</span> <a class="t-s" href="https://www.linkedin.com/in/joachim-jovin-wabo" target="_blank" rel="noopener">"in/joachim-jovin-wabo"</a><span class="t-x">,</span></div>
+<div class="cl">  <span class="t-p">github</span><span class="t-x">:</span>   <a class="t-s" href="https://github.com/Joachim2371907" target="_blank" rel="noopener">"@Joachim2371907"</a><span class="t-x">,</span></div>
+<div class="cl">  <span class="t-p">location</span><span class="t-x">:</span> <span class="t-s">"Douala, Cameroun"</span><span class="t-x">,</span></div>
+<div class="cl">  <span class="t-p">status</span><span class="t-x">:</span>   <span class="t-s">"disponible"</span><span class="t-x">,</span> <span class="t-c">// freelance · stage · CDI</span></div>
+<div class="cl"><span class="t-x">};</span></div>
+<div class="cl"></div>
+<div class="cl"><span class="t-k">await</span> <span class="t-v">contact</span><span class="t-x">.</span><span class="t-f">send</span><span class="t-x">(</span><span class="t-v">message</span><span class="t-x">);</span></div>
+<div class="cl run-line"><button class="run-btn" id="runBtn">▶ exécuter</button></div>
+                        </div>
+                    </div>
+
+                    <div class="win shell reveal">
+                        <div class="win-bar"><div class="win-dots"><i></i><i></i><i></i></div>~/contact - bash</div>
+                        <form id="contactForm" novalidate>
+                            <div class="cmdline"><span class="u">$</span> ./envoyer_message.sh</div>
+                            <div class="field"><label for="fName"><b>--nom</b> votre nom</label><input id="fName" name="name" autocomplete="name" required placeholder="Ngo Bayiha Aïcha"></div>
+                            <div class="field"><label for="fMail"><b>--email</b> votre email</label><input id="fMail" name="email" type="email" autocomplete="email" required placeholder="aicha.ngobayiha@entreprise.cm"></div>
+                            <div class="field"><label for="fMsg"><b>--message</b> votre projet</label><textarea id="fMsg" name="message" required placeholder="Bonjour Joachim, j'ai un projet…"></textarea></div>
+                            <div class="form-out" id="formOut" aria-live="polite"></div>
+                            <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane-tilt"></i> envoyer --now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="case" id="caseModal" aria-labelledby="caseTitle">
+        <div class="win-bar"><span style="display:flex;align-items:center;gap:.5rem"><span class="win-dots"><i></i><i></i><i></i></span><span id="casePath">~/etudes</span></span><button class="case-close" id="caseClose" aria-label="Fermer l'étude de cas"><i class="ph ph-x"></i></button></div>
+        <div class="case-scroll" id="caseBody"></div>
+    </dialog>
+
+    <footer>
+        <div class="foot">
+            <span><span class="u">$</span> echo "© 2026 Joachim Jovin Wabo - conçu &amp; codé à Douala"</span>
+            <div class="socials">
+                <a href="https://github.com/Joachim2371907" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+                <a href="https://www.linkedin.com/in/joachim-jovin-wabo" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="mailto:joachimjovinwabo@gmail.com" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/site.js"></script>
+</body>
+</html>

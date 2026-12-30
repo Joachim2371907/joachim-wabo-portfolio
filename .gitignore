@@ -1,0 +1,8 @@
+# Fichiers et dossiers caches (jetons, reglages locaux)
+.*
+!.gitignore
+!.vercelignore
+
+# Fichiers de travail
+IMG_4570.PNG
+index-ancien.html
