@@ -4,6 +4,71 @@
         const $$ = (s, c = document) => [...c.querySelectorAll(s)];
         const wait = ms => new Promise(r => setTimeout(r, ms));
 
+        /* ---------- Langue (fr / en) ---------- */
+        // Le français est écrit dans la page, l'anglais vient de assets/en.js
+        const EN = window.EN || {};
+        const clean = s => s.replace(/\s+/g, ' ').trim();
+        let lang = 'fr';
+        try { lang = localStorage.getItem('lang') || ''; } catch { lang = ''; }
+        if (lang !== 'fr' && lang !== 'en') lang = /^en/i.test(navigator.language || '') ? 'en' : 'fr';
+        const t = s => {
+            if (lang === 'fr') return s;
+            const k = clean(s);
+            return Object.hasOwn(EN, k) ? EN[k] : s.replace(/~\/projets\//g, '~/projects/');
+        };
+        // garde les espaces autour du texte ; les extraits de code sont traduits ligne par ligne
+        const tKeep = s => {
+            const one = x => { const [, a, m, b] = x.match(/^(\s*)([\s\S]*?)(\s*)$/); return m ? a + t(m) + b : x; };
+            const whole = one(s);
+            return whole !== s || !s.includes('\n') ? whole : s.split('\n').map(one).join('\n');
+        };
+        const texts = [], attrs = [];
+        const LABELS = ['aria-label', 'placeholder', 'alt', 'title'];
+        (() => {
+            const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (w.nextNode()) {
+                const n = w.currentNode;
+                if (clean(n.data) && !n.parentElement.closest('script, style')) texts.push({ n, fr: n.data });
+            }
+            LABELS.forEach(a => $$(`[${a}]`).forEach(el => { if (!el.closest('.lang [data-lang]')) attrs.push({ el, a, fr: el.getAttribute(a) }); }));
+        })();
+        const TITLE_FR = document.title;
+        const setLangState = () => {
+            document.documentElement.lang = lang;
+            document.title = t(TITLE_FR);
+            attrs.forEach(x => x.el.setAttribute(x.a, t(x.fr)));
+            $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+            const cv = $('.cv-line');
+            cv.setAttribute('href', `./assets/cv-joachim-jovin-wabo${lang === 'en' ? '-en' : ''}.pdf`);
+            cv.setAttribute('download', `CV-Joachim-Jovin-Wabo${lang === 'en' ? '-EN' : ''}.pdf`);
+        };
+        texts.forEach(x => { const v = tKeep(x.fr); if (v !== x.n.data) x.n.data = v; });
+        setLangState();
+
+        function switchLang(next) {
+            if (next === lang) return;
+            lang = next;
+            try { localStorage.setItem('lang', lang); } catch { /* stockage bloqué : le choix vaut pour cette visite */ }
+            setLangState();
+            const titles = new Set(), faded = new Set();
+            texts.forEach(x => {
+                const v = tKeep(x.fr), el = x.n.parentElement;
+                if (!el) return;
+                const title = el.closest('h2, h3, .nav-links a');
+                if (title) title._run = (title._run || 0) + 1; // arrête un déchiffrement en cours
+                if (v === x.n.data) return;
+                x.n.data = v;
+                const r = el.getBoundingClientRect();
+                if (reduce || !r.width || r.bottom < 0 || r.top > innerHeight) return;
+                title ? titles.add(title) : faded.add(el);
+            });
+            titles.forEach(scramble);
+            faded.forEach(el => el.animate([{ opacity: 0 }, {}], { duration: 450, easing: 'ease-out' }));
+            $('#formOut').textContent = '';
+            if (heroStarted) { rotateRoles(); renderHero(); }
+        }
+        $$('[data-lang]').forEach(b => b.addEventListener('click', () => switchLang(b.dataset.lang)));
+
         /* ---------- Intro loader ---------- */
         const loader = $('#loader');
         let loaderDone = false;
@@ -17,9 +82,10 @@
         $('#ldSkip').addEventListener('click', endLoader);
         document.addEventListener('keydown', e => { if (e.key === 'Escape') endLoader(); });
 
-        const TITLE_HTML = 'Bienvenue dans mon <span class="accent">univers</span>';
+        const TITLE_HTML = `${t('Bienvenue dans mon')} <span class="accent">${t('univers')}</span>`;
+        const TITLE_TXT = `${t('Bienvenue dans mon')} ${t('univers')}`;
         async function glitchTitle(title) {
-            title.innerHTML = `<div>${TITLE_HTML}</div><div class="gl a" aria-hidden="true">Bienvenue dans mon univers</div><div class="gl b" aria-hidden="true">Bienvenue dans mon univers</div>`;
+            title.innerHTML = `<div>${TITLE_HTML}</div><div class="gl a" aria-hidden="true">${TITLE_TXT}</div><div class="gl b" aria-hidden="true">${TITLE_TXT}</div>`;
             title.classList.add('on');
             const [a, b] = [title.querySelector('.gl.a'), title.querySelector('.gl.b')];
             const rnd = (n) => (Math.random() * n * 2 - n) | 0;
@@ -63,13 +129,13 @@
             for (let i = 0; i < lines.length; i++) {
                 if (loaderDone) return;
                 const d = document.createElement('div');
-                d.innerHTML = `<span class="${lines[i][0]}">${lines[i][1]}</span>${lines[i][2]}`;
+                d.innerHTML = `<span class="${lines[i][0]}">${lines[i][1]}</span> ${t(lines[i][2])}`;
                 log.appendChild(d);
                 const target = Math.round((i + 1) / lines.length * 100);
                 while (p < target) { setP(Math.min(target, p + 1 + ((Math.random() * 2) | 0))); await wait(22 + Math.random() * 25); }
                 await wait(150);
             }
-            status.innerHTML = '<span class="ok">✔ intègre</span> · accès autorisé';
+            status.innerHTML = `<span class="ok">${t('✔ intègre')}</span> ${t('· accès autorisé')}`;
             await wait(250);
             await glitchTitle(title);
             await wait(1100);
@@ -86,21 +152,24 @@
             [C('t-x', '  '), C('t-p', 'roles'), C('t-x', ': ['), C('t-s', '"Dev"'), C('t-x', ', '), C('t-s', '"Cybersécurité"'), C('t-x', '],')],
             [C('t-x', '  '), C('t-p', 'stack'), C('t-x', ': ['), C('t-s', '"Python"'), C('t-x', ', '), C('t-s', '"FastAPI"'), C('t-x', ', '), C('t-s', '"React"'), C('t-x', ', '), C('t-s', '"C#"'), C('t-x', '],')],
             [C('t-x', '  '), C('t-p', 'security'), C('t-x', ': ['), C('t-s', '"OWASP"'), C('t-x', ', '), C('t-s', '"Pentest"'), C('t-x', ', '), C('t-s', '"Audit"'), C('t-x', '],')],
-            [C('t-x', '  '), C('t-p', 'projects'), C('t-x', ': '), C('t-n', '6'), C('t-x', ',')],
+            [C('t-x', '  '), C('t-p', 'projects'), C('t-x', ': '), C('t-n', '9'), C('t-x', ',')],
             [C('t-x', '  '), C('t-p', 'mindset'), C('t-x', ': '), C('t-s', '"secure by design"'), C('t-x', ',')],
             [C('t-x', '};')],
             [],
             [C('t-v', 'engineer'), C('t-x', '.'), C('t-f', 'build'), C('t-x', '().'), C('t-f', 'secure'), C('t-x', '().'), C('t-f', 'ship'), C('t-x', '();')],
         ];
 
+        let heroRun = 0;
+        const trLines = lines => lines.map(l => l.map(([c, s]) => [c, t(s)]));
         function typeCode(el, lines, speed) {
+            const run = heroRun;
             return new Promise(resolve => {
                 const caret = document.createElement('span'); caret.className = 'caret';
                 let li = 0, ti = 0, ci = 0, lineEl, span;
                 const newLine = () => { lineEl = document.createElement('div'); lineEl.className = 'cl'; el.appendChild(lineEl); lineEl.appendChild(caret); };
                 newLine();
                 const step = () => {
-                    if (li >= lines.length) return resolve(caret);
+                    if (run !== heroRun || li >= lines.length) return resolve(caret);
                     const line = lines[li];
                     if (ti >= line.length) {
                         li++; ti = 0; ci = 0;
@@ -120,33 +189,44 @@
         function renderCodeInstant(el, lines) {
             lines.forEach(line => {
                 const d = document.createElement('div'); d.className = 'cl';
-                line.forEach(([c, t]) => { const s = document.createElement('span'); s.className = c; s.textContent = t; d.appendChild(s); });
+                line.forEach(([c, txt]) => { const s = document.createElement('span'); s.className = c; s.textContent = txt; d.appendChild(s); });
                 el.appendChild(d);
             });
         }
 
-        async function typeTerm() {
-            const term = $('#heroTerm');
+        async function typeTerm(instant = reduce) {
+            const term = $('#heroTerm'), run = heroRun;
             const rows = [
                 '<span class="u">$</span> npm run audit',
-                '<span class="ok">✔</span> 0 vulnérabilité trouvée · build sécurisé',
-                '<span class="ok">✔</span> déployé avec succès <span style="color:var(--dim)">- prêt pour votre projet</span>',
+                '<span class="ok">✔</span> ' + t('0 vulnérabilité trouvée · build sécurisé'),
+                '<span class="ok">✔</span> ' + t('déployé avec succès') + ' <span style="color:var(--dim)">' + t('- prêt pour votre projet') + '</span>',
             ];
-            for (const r of rows) { const d = document.createElement('div'); d.innerHTML = r; d.style.animation = 'fadeIn .3s forwards'; d.style.opacity = 0; term.appendChild(d); await wait(reduce ? 0 : 550); }
+            for (const r of rows) { if (run !== heroRun) return; const d = document.createElement('div'); d.innerHTML = r; d.style.animation = 'fadeIn .3s forwards'; d.style.opacity = 0; term.appendChild(d); if (!instant) await wait(550); }
+        }
+        // réaffiche l'éditeur d'un coup, dans la langue choisie
+        function renderHero() {
+            heroRun++;
+            const code = $('#heroCode');
+            code.textContent = ''; $('#heroTerm').textContent = '';
+            renderCodeInstant(code, trLines(heroCode));
+            if (!reduce) { const c = document.createElement('span'); c.className = 'caret'; code.lastElementChild.appendChild(c); }
+            typeTerm(true);
         }
 
         /* ---------- Role rotator ---------- */
         const roles = ['Développeur Full-Stack', 'Analyste Cybersécurité', 'Pentester White Hat', 'Ingénieur Logiciel'];
+        let roleRun = 0;
         async function rotateRoles() {
-            const el = $('#role');
-            if (reduce) { el.textContent = roles[0]; return; }
+            const el = $('#role'), run = ++roleRun;
+            if (reduce) { el.textContent = t(roles[0]); return; }
             let i = 0;
             while (true) {
-                const w = roles[i % roles.length];
-                for (let k = 1; k <= w.length; k++) { el.textContent = w.slice(0, k); await wait(55 + Math.random() * 45); }
+                const w = t(roles[i % roles.length]);
+                for (let k = 1; k <= w.length; k++) { if (run !== roleRun) return; el.textContent = w.slice(0, k); await wait(55 + Math.random() * 45); }
                 await wait(1800);
-                for (let k = w.length; k >= 0; k--) { el.textContent = w.slice(0, k); await wait(28); }
+                for (let k = w.length; k >= 0; k--) { if (run !== roleRun) return; el.textContent = w.slice(0, k); await wait(28); }
                 await wait(300);
+                if (run !== roleRun) return;
                 i++;
             }
         }
@@ -156,11 +236,13 @@
             if (heroStarted) return; heroStarted = true;
             rotateRoles();
             const code = $('#heroCode');
-            if (reduce) { renderCodeInstant(code, heroCode); typeTerm(); return; }
+            if (reduce) { renderCodeInstant(code, trLines(heroCode)); typeTerm(); return; }
+            const run = heroRun;
             await wait(300);
-            const caret = await typeCode(code, heroCode, 16);
+            if (run !== heroRun) return; // langue changée entre-temps : déjà affiché
+            await typeCode(code, trLines(heroCode), 16);
             await wait(400);
-            typeTerm();
+            if (run === heroRun) typeTerm();
         }
 
         /* ---------- Floating stack logos (hero background) ---------- */
@@ -188,14 +270,15 @@
         /* ---------- Scramble (decrypt) effect ---------- */
         const glyphs = '!<>-_\\/[]{}=+*^?#01ABCDEF';
         function scramble(el) {
-            if (reduce || el.dataset.done) return;
-            el.dataset.done = 1;
+            if (reduce) return;
+            const run = el._run = (el._run || 0) + 1;
             const nodes = [];
             const walk = n => n.childNodes.forEach(c => c.nodeType === 3 ? nodes.push({ n: c, t: c.textContent }) : walk(c));
             walk(el);
             const total = nodes.reduce((a, x) => a + x.t.length, 0);
             let frame = 0; const frames = 26;
             const tick = () => {
+                if (run !== el._run) return;
                 const revealed = Math.floor(frame / frames * total);
                 let idx = 0;
                 nodes.forEach(({ n, t }) => {
@@ -268,10 +351,10 @@
         const toast = $('#toast');
         const showToast = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('show'), 2200); };
         $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-            try { await navigator.clipboard.writeText(b.dataset.copy); showToast('✔ email copié dans le presse-papiers'); }
+            try { await navigator.clipboard.writeText(b.dataset.copy); showToast(t('✔ email copié dans le presse-papiers')); }
             catch { showToast(b.dataset.copy); }
         }));
-        $('#runBtn').addEventListener('click', () => { $('#fName').focus(); showToast('> contact.send() - écrivez votre message'); });
+        $('#runBtn').addEventListener('click', () => { $('#fName').focus(); showToast(t('> contact.send() - écrivez votre message')); });
 
 
         /* ---------- Case studies ---------- */
@@ -498,25 +581,25 @@
         function openCase(id) {
             const c = CASES[id]; if (!c) return;
             caseModal.className = 'case ' + c.cat;
-            $('#casePath').textContent = `~/etudes/${id}/README.md`;
+            $('#casePath').textContent = `${t('~/etudes')}/${id}/README.md`;
             const cta = c.cta.type === 'demo'
-                ? `<a class="btn btn-primary" href="${c.cta.href}" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right"></i> ${esc(c.cta.label)}</a>`
-                : `<button type="button" class="btn btn-primary" data-request="${esc(c.title)}"><i class="ph ph-paper-plane-tilt"></i> ${esc(c.cta.label)}</button>`;
+                ? `<a class="btn btn-primary" href="${c.cta.href}" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right"></i> ${esc(t(c.cta.label))}</a>`
+                : `<button type="button" class="btn btn-primary" data-request="${esc(t(c.title))}"><i class="ph ph-paper-plane-tilt"></i> ${esc(t(c.cta.label))}</button>`;
             caseBody.innerHTML = `
                 <header class="case-head">
-                    <span class="badge ${c.cat}">${c.cat === 'sec' ? 'cybersécurité' : 'génie logiciel'}</span>
-                    <h2 id="caseTitle">${esc(c.title)}</h2>
-                    <p class="lead">${esc(c.lead)}</p>
-                    <div class="case-meta">${c.meta.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+                    <span class="badge ${c.cat}">${t(c.cat === 'sec' ? 'cybersécurité' : 'génie logiciel')}</span>
+                    <h2 id="caseTitle">${esc(t(c.title))}</h2>
+                    <p class="lead">${esc(t(c.lead))}</p>
+                    <div class="case-meta">${c.meta.map(([k, v]) => `<div><span>${esc(t(k))}</span><b>${esc(t(v))}</b></div>`).join('')}</div>
                 </header>
-                ${c.shots ? `<section class="case-sec"><h3>captures</h3><div class="shots">${c.shots.map(([src, cap, k]) => `<figure class="shot ${k}"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(cap)}" loading="lazy"></a><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div><p class="shots-note">${esc(c.shotsNote)}</p></section>` : ''}
-                <section class="case-sec"><h3>problème</h3><p>${esc(c.problem)}</p></section>
-                <section class="case-sec"><h3>architecture</h3><div class="flow">${c.flow.map(f => `<span>${esc(f)}</span>`).join('<i>→</i>')}</div></section>
-                <section class="case-sec"><h3>ce que j'ai fait</h3><ul>${c.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></section>
-                <section class="case-sec"><h3>sécurité</h3><ul>${c.security.map(d => `<li class="shield">${esc(d)}</li>`).join('')}</ul></section>
-                <section class="case-sec"><h3>stack</h3><div class="tags">${c.stack.map(t => `<span>${esc(t)}</span>`).join('')}</div></section>
-                <section class="case-sec"><h3>résultat</h3><p>${esc(c.outcome)}</p></section>
-                <div class="case-cta"><p>${esc(c.cta.note)}</p>${cta}</div>`;
+                ${c.shots ? `<section class="case-sec"><h3>${t('captures')}</h3><div class="shots">${c.shots.map(([src, cap, k]) => `<figure class="shot ${k}"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(t(cap))}" loading="lazy"></a><figcaption>${esc(t(cap))}</figcaption></figure>`).join('')}</div><p class="shots-note">${esc(t(c.shotsNote))}</p></section>` : ''}
+                <section class="case-sec"><h3>${t('problème')}</h3><p>${esc(t(c.problem))}</p></section>
+                <section class="case-sec"><h3>architecture</h3><div class="flow">${c.flow.map(f => `<span>${esc(t(f))}</span>`).join('<i>→</i>')}</div></section>
+                <section class="case-sec"><h3>${t("ce que j'ai fait")}</h3><ul>${c.did.map(d => `<li>${esc(t(d))}</li>`).join('')}</ul></section>
+                <section class="case-sec"><h3>${t('sécurité')}</h3><ul>${c.security.map(d => `<li class="shield">${esc(t(d))}</li>`).join('')}</ul></section>
+                <section class="case-sec"><h3>stack</h3><div class="tags">${c.stack.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
+                <section class="case-sec"><h3>${t('résultat')}</h3><p>${esc(t(c.outcome))}</p></section>
+                <div class="case-cta"><p>${esc(t(c.cta.note))}</p>${cta}</div>`;
             caseBody.scrollTop = 0;
             caseModal.showModal();
         }
@@ -530,13 +613,15 @@
             const btn = e.target.closest('[data-request]');
             if (!btn) return;
             if (caseModal.open) caseModal.close();
-            $('#fMsg').value = `Bonjour Joachim,\n\nJe souhaiterais en savoir plus sur le projet « ${btn.dataset.request} » (accès au code ou présentation détaillée).\n\n`;
+            $('#fMsg').value = lang === 'en'
+            ? `Hello Joachim,\n\nI would like to know more about the "${btn.dataset.request}" project (code access or detailed walkthrough).\n\n`
+            : `Bonjour Joachim,\n\nJe souhaiterais en savoir plus sur le projet « ${btn.dataset.request} » (accès au code ou présentation détaillée).\n\n`;
             $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
             setTimeout(() => $('#fName').focus({ preventScroll: true }), reduce ? 0 : 700);
         });
 
         $('#ctaProject').addEventListener('click', () => {
-            $('#fMsg').value = 'Bonjour Joachim,\n\nJ\'ai un projet à vous proposer :\n\n';
+            $('#fMsg').value = lang === 'en' ? 'Hello Joachim,\n\nI have a project to suggest:\n\n' : 'Bonjour Joachim,\n\nJ\'ai un projet à vous proposer :\n\n';
             $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
             setTimeout(() => $('#fName').focus({ preventScroll: true }), reduce ? 0 : 700);
         });
@@ -546,10 +631,10 @@
             e.preventDefault();
             const out = $('#formOut');
             const name = $('#fName').value.trim(), mail = $('#fMail').value.trim(), msg = $('#fMsg').value.trim();
-            if (!name || !mail || !msg) { out.style.color = 'var(--red)'; out.textContent = '✖ erreur : tous les champs sont requis'; return; }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { out.style.color = 'var(--red)'; out.textContent = '✖ erreur : adresse email invalide'; return; }
+            if (!name || !mail || !msg) { out.style.color = 'var(--red)'; out.textContent = t('✖ erreur : tous les champs sont requis'); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { out.style.color = 'var(--red)'; out.textContent = t('✖ erreur : adresse email invalide'); return; }
             out.style.color = 'var(--green)';
-            out.textContent = '✔ ouverture de votre messagerie…';
+            out.textContent = t('✔ ouverture de votre messagerie…');
             const subject = encodeURIComponent(`Contact portfolio - ${name}`);
             const body = encodeURIComponent(`${msg}\n\n- ${name} (${mail})`);
             location.href = `mailto:joachimjovinwabo@gmail.com?subject=${subject}&body=${body}`;
